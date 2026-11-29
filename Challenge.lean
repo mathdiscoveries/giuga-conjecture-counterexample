@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -311,6 +316,85 @@ theorem cor_giuga_route_a_gt_10_pow_40747
           edgeDualUB (U S) (E S) (fun x => μ S / (x : ℝ) + ν S - Real.log (x : ℝ)) (η S))
     {n : ℕ} (hn : IsGiugaCounterexample n) :
     10 ^ 40747 < n := by
+  sorry
+
+
+/-- Membership predicate for the seven-rule value-one local class of Section 4.4. -/
+def IsSevenRuleLocalSet (P : Finset ℕ) : Prop :=
+  IsNormalOddPrimeSet P ∧
+  3 ∉ P ∧
+  (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) ∧
+  (∀ p ∈ P, (∑ q ∈ P.erase p, (1 : ℝ) / (q : ℝ)) < 1) ∧
+  P.card ≡ 2 [MOD 8] ∧
+  ((P.filter (fun p => p % 4 = 3)).card % 4 = 0 ∨
+    (P.filter (fun p => p % 4 = 3)).card % 4 = 1) ∧
+  (∑ p ∈ P, p) ≡ 1 + (∏ p ∈ P, p) [MOD 8]
+
+/-- Unconditional normal-set cardinality floor (`|P| ≥ 8,135`). -/
+theorem normal_odd_prime_card_ge_8135 (P : Finset ℕ) (hP : IsNormalOddPrimeSet P)
+    (hsum : (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) :
+    8135 ≤ P.card := by
+  sorry
+
+/-- Unconditional normal-set product floor (`10 ^ 40732 < ∏ P`). -/
+theorem normal_odd_prime_prod_gt_10_pow_40732 {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
+    (hsum : (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) :
+    10 ^ 40732 < ∏ p ∈ P, p := by
+  sorry
+
+/-- Unconditional Route (a) product floor (`10 ^ 40747 < ∏ P` when `|P| ≡ 2 [MOD 4]`). -/
+theorem normal_odd_prime_mod4_prod_gt_10_pow_40747 {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
+    (hsum : (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) (hmod4 : P.card ≡ 2 [MOD 4]) :
+    10 ^ 40747 < ∏ p ∈ P, p := by
+  sorry
+
+/-- Unconditional Theorem 1: every Giuga counterexample has at least `8,138` prime divisors. -/
+theorem giuga_8138_primes {n : ℕ} (hn : IsGiugaCounterexample n) :
+    8138 ≤ n.primeFactors.card := by
+  sorry
+
+/-- Unconditional Lemma C factor-count floor (`91,476 ≤ |P|` for `∑ 1/p > 2`). -/
+theorem lemma_C_91476_unconditional {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
+    (hsum : (2 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) :
+    91476 ≤ P.card := by
+  sorry
+
+/-- Unconditional BBBG Open Problem 5 bound (`10 ^ 36083 < n`). -/
+theorem giuga_gt_10_pow_36083_unconditional {n : ℕ} (hn : IsGiugaCounterexample n) :
+    10 ^ 36083 < n := by
+  sorry
+
+/-- Unconditional Lemma C product bound (`10 ^ 446177 < ∏ P` for `∑ 1/p > 2`). -/
+theorem lemma_C_prod_gt_10_pow_446177_unconditional {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
+    (hsum : (2 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) :
+    10 ^ 446177 < ∏ p ∈ P, p := by
+  sorry
+
+/-- Unconditional Theorem 2: every Giuga counterexample satisfies `10 ^ 40747 < n` (≥ 40,748 digits). -/
+theorem giuga_gt_10_pow_40747 {n : ℕ} (hn : IsGiugaCounterexample n) :
+    10 ^ 40747 < n := by
+  sorry
+
+/-- Unconditional exactness of `N₁ = 8,135`. -/
+theorem normal_odd_prime_min_eq_8135_unconditional :
+    (∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
+      8135 ≤ P.card) ∧
+      ∃ G : Finset ℕ, IsNormalOddPrimeSet G ∧
+        (1 : ℝ) < (∑ p ∈ G, (1 : ℝ) / (p : ℝ)) ∧ G.card = 8135 := by
+  sorry
+
+/-- Unconditional Theorem 3: exact normal-set minima (`8,135` primes, `40,733` digits) and
+seven-rule value-one local class minima (`8,138` primes, `40,748`–`40,750` digits attained by `W_321169`). -/
+theorem thm_normal_min_unconditional :
+    ((∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
+        8135 ≤ P.card ∧ 10 ^ 40732 < ∏ p ∈ P, p) ∧
+      (∃ G : Finset ℕ, IsNormalOddPrimeSet G ∧ (1 : ℝ) < ∑ p ∈ G, (1 : ℝ) / (p : ℝ) ∧
+        G.card = 8135 ∧ 10 ^ 40732 < (∏ p ∈ G, p) ∧ (∏ p ∈ G, p) < 10 ^ 40733)) ∧
+    ((∀ P : Finset ℕ, IsSevenRuleLocalSet P →
+        8138 ≤ P.card ∧ 10 ^ 40747 < ∏ p ∈ P, p) ∧
+      (∃ W : Finset ℕ, IsSevenRuleLocalSet W ∧ W.card = 8138 ∧
+        10 ^ 40749 < (∏ p ∈ W, p) ∧ (∏ p ∈ W, p) < 10 ^ 40750 ∧
+        ((∏ p ∈ W, p) / 5) % 5 = 2)) := by
   sorry
 
 end GiugaChallenge

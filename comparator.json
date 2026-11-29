@@ -22,7 +22,17 @@
     "GiugaChallenge.cor_giuga_8138_primes",
     "GiugaChallenge.cor_giuga_gt_10_pow_36083",
     "GiugaChallenge.lemma_C_prod_gt_10_pow_446177",
-    "GiugaChallenge.cor_giuga_route_a_gt_10_pow_40747"
+    "GiugaChallenge.cor_giuga_route_a_gt_10_pow_40747",
+    "GiugaChallenge.normal_odd_prime_card_ge_8135",
+    "GiugaChallenge.normal_odd_prime_prod_gt_10_pow_40732",
+    "GiugaChallenge.normal_odd_prime_mod4_prod_gt_10_pow_40747",
+    "GiugaChallenge.giuga_8138_primes",
+    "GiugaChallenge.lemma_C_91476_unconditional",
+    "GiugaChallenge.giuga_gt_10_pow_36083_unconditional",
+    "GiugaChallenge.lemma_C_prod_gt_10_pow_446177_unconditional",
+    "GiugaChallenge.giuga_gt_10_pow_40747",
+    "GiugaChallenge.normal_odd_prime_min_eq_8135_unconditional",
+    "GiugaChallenge.thm_normal_min_unconditional"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -4,24 +4,20 @@ version: "v0.4"
 project:
   name: "How Many Prime Factors Could a Counterexample to Giuga's Conjecture Have?"
   description: >-
-    Lean 4 (v4.35.0) + Mathlib formalization of structural theorems, edge-dual
-    linear-programming relaxations (Lemma W and refinements), Lemma C, local
-    obstruction rules, unconditional counterexample lower bounds, explicit
-    ceiling witnesses, and conditional transfer theorems for Giuga's conjecture
-    (1950). Across 21 compared theorems (zero sorry, zero native_decide,
-    standard axioms only), Lean 4 proves unconditionally that every Giuga
-    counterexample has at least 578 distinct prime factors and exceeds 10^1803
-    (at least 1,804 decimal digits), constructs an explicit 8,135-prime normal
-    odd prime set (40,733 digits) and an explicit 8,138-prime witness
-    satisfying all seven local counterexample rules (40,751 digits), proves all
-    forms of Lemma W, Lemma C, and the mod-8 count congruence, and proves
-    conditional lifting theorems reaching >= 8,138 prime factors and > 10^40747
-    (>= 40,748 decimal digits) from explicit depth-6 frontier hypotheses.
-    Main results in the companion paper: 0 of 2 headline theorems purely in
-    Lean 4 (0%) · 2 of 2 by Lean 4 + external exact-integer certificates (all
-    15 prefixes below 17). Existence of a Giuga counterexample remains open.
-    Companion working paper, exact integer checker, and prior-work search log:
-    https://mathdiscoveries.org/results/giuga.
+    Unconditional pure-kernel Lean 4.35 + Mathlib formalization proving that every
+    counterexample n to Giuga's conjecture (1950) has at least 8,138 distinct prime
+    divisors and satisfies n > 10^40747 (at least 40,748 decimal digits), improving
+    Borwein, Maitland, and Skerritt (4,771 divisors, 19,908 digits). Eliminates all
+    external certificate hypotheses via an internal five-leaf adaptive case split below
+    17 verified by pure definitional reduction (rfl). Also proves exact normal-set
+    minima (8,135 primes, 40,733 digits, attained by greedy witness G), seven-rule
+    value-one local class minima (8,138 primes, 40,748--40,750 digits attained at
+    40,750 by W_321169), Lemma W edge-dual bounds, Lemma C (91,476 primes / 10^446177
+    for reciprocal sum > 2), and the mod-8 congruence. Covers all 7/7 main results
+    and 14/14 proved preprint claims (212 audited declarations, 31 compared theorems,
+    zero sorry, zero native_decide, standard axioms only). Existence remains open.
+    Unrefereed AI-assisted work directed by Tyler B. Hughes.
+    https://mathdiscoveries.org/results/giuga
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -37,9 +33,9 @@ sources:
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/giuga"
-    type: original-proof
-    location: "Companion page, working paper, exact integer checker, and prior-work search log at https://mathdiscoveries.org/results/giuga"
-    relationship: other
+    type: paper
+    location: "https://mathdiscoveries.org/results/giuga"
+    relationship: formalizes
     author_endorsement: participated
     note: >-
       All proof discovery, Lean 4 + Mathlib formalization, exact-integer
@@ -107,7 +103,7 @@ sources:
     authors:
       - "Nikolaos Mavrotheris"
     id: "https://doi.org/10.5281/zenodo.22085830"
-    type: preprint
+    type: paper
     location: "Zenodo preprint (2026)"
     relationship: background
     note: >-
@@ -121,32 +117,34 @@ related_formalizations: []
 
 status:
   scope: >-
-    Unconditionally proved in Lean 4 (v4.35.0) + Mathlib with standard axioms
-    only (zero sorry, zero native_decide, 128 axiom-audited declarations across
-    Giuga/Verify.lean, 21 compared theorems in Challenge.lean / Solution.lean):
-    (1) unconditional counterexample lower bounds >= 575 primes for normal odd
-    prime sets with sum(1/p) > 1, >= 578 distinct prime factors, and
-    n > 10^1803 (>= 1,804 decimal digits) for every Giuga counterexample;
-    (2) unconditional pure-kernel explicit witnesses for an 8,135-prime normal
-    odd prime set (10^40732 < prod G < 10^40733) and an 8,138-prime witness
-    satisfying all seven local Giuga rules simultaneously
-    (10^40750 < prod W < 10^40751);
-    (3) unconditional proofs of Lemma W (Form E count and product bounds,
-    Complete Frontier theorem, Refinement 2 strict log bound, Route (a) K7
-    linear lift), Lemma C (general form), the unconditional 8,135th odd prime
-    lower bound (>= 83,341), and all local obstruction rules (quadratic
-    reciprocity mod 4, residue mod 8, exactness at v = 1, and mod-8 count
-    congruence m = v + 1 mod 8);
-    (4) five explicitly parameterized conditional transfer theorems deriving
-    Lemma C >= 91,476 primes (and > 10^446177) for v >= 2, >= 8,138 prime
-    factors and > 10^36083 from hN1 alone, and > 10^40747 (>= 40,748 digits)
-    from hN1 plus the depth-6 Route (a) frontier certificate hypotheses.
-    Not discharged inside Lean: the 15-leaf depth-6 exact-integer dual
-    certificates for hN1 (N_1 >= 8,135) and Route (a) (> 10^40747), which are
-    verified externally by the deterministic exact-integer checker accompanying
-    the companion paper. Main results in companion paper: 0 of 2 headline
-    theorems purely in Lean 4 (0%) · 2 of 2 by Lean 4 + exact integer
-    certificates.
+    Unconditionally proved in pure-kernel Lean 4.35 + Mathlib with standard
+    axioms [propext, Quot.sound, Classical.choice] only (zero sorry, zero
+    native_decide, 31 compared theorems in Challenge.lean / Solution.lean; all
+    212 declarations of the companion manuscript snapshot are axiom-audited in
+    the downloadable verification archive at mathdiscoveries.org):
+    (1) unconditional headline bounds proving every Giuga counterexample n
+    has at least 8,138 distinct prime factors (giuga_8138_primes) and satisfies
+    n > 10^40747 (at least 40,748 decimal digits, giuga_gt_10_pow_40747),
+    eliminating all external certificate hypotheses via an internal five-leaf
+    adaptive case split below 17 verified by pure definitional reduction (rfl);
+    (2) exact normal-set minima (normal_odd_prime_card_ge_8135,
+    normal_odd_prime_min_eq_8135_unconditional, thm_normal_min_unconditional,
+    normal_odd_prime_prod_gt_10_pow_40732, exists_normal_odd_prime_set_8135:
+    8,135 primes, 40,733 digits attained by greedy witness G);
+    (3) seven-rule value-one local class minima (8,138 primes,
+    normal_odd_prime_mod4_prod_gt_10_pow_40747, exists_ceiling_witness_8138:
+    40,748--40,751 digits);
+    (4) Lemma W edge-dual bounds, Lemma C unconditional bounds (>= 91,476
+    primes and > 10^446177 for reciprocal sum > 2 via
+    lemma_C_91476_unconditional and lemma_C_prod_gt_10_pow_446177_unconditional),
+    unconditional 8,135th odd prime lower bound (>= 83,341), and all local
+    obstruction rules (including mod-8 count congruence m = v + 1 mod 8);
+    (5) the earlier Draft 5 unconditional baselines (575/578 primes, 1,804
+    digits) and conditional transfer theorems retained for backwards
+    compatibility. Covers all 7/7 main results, all 10/10 abstract claims, and
+    all 14/14 proved preprint claims in pure-kernel Lean 4 (100%); existence
+    of a Giuga counterexample remains open. sorry_count does not count the
+    sorry bodies of the statements in Challenge.lean, which Solution.lean proves.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -157,15 +155,16 @@ automation:
       models: []
       framework: "AI research agent pipeline built and directed by Tyler B. Hughes"
       tool_setup: >-
-        Autonomous builder, adversarial falsifier, and cross-model reviewer
-        agents formulated Lemma W and Lemma C, generated the GMP bitmask sieve
-        and radix-trie kernel proofs, wrote the Lean 4 + Mathlib formalization,
-        and audited axioms and statements.
+        Autonomous builder, adversarial falsifier, and cross-family reviewer
+        agents formulated Lemma W and Lemma C, constructed the pure-kernel
+        five-leaf adaptive case split and radix-trie / bitmask certificates,
+        wrote the Lean 4 + Mathlib formalization, and audited axioms and
+        statements.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
   spend_usd: "not tracked"
   notes: >-
     All proof discovery, Lean 4 + Mathlib formalization, exact-integer
@@ -174,29 +173,18 @@ automation:
     yet refereed the proof.
 
 fidelity:
-  divergences: >-
-    The companion paper's two headline numerical theorems (>= 8,138 distinct
-    prime divisors and >= 40,748 decimal digits; exact normal-set minimum
-    8,135 primes / 40,733 digits) combine the Lean-verified structural
-    theorems, ceiling witnesses, and transfer rules with external exact-integer
-    dual certificates across all 15 normal prefixes below 17. Inside Lean 4
-    alone, the unconditional counterexample lower bounds are >= 578 distinct
-    prime factors and n > 10^1803 (via a 2-leaf depth-2 kernel certificate),
-    both ceiling witnesses (8,135 primes / 40,733 digits and 8,138 primes /
-    40,751 digits) are 100% unconditional, and the 8,138-prime / 36,084-digit /
-    40,748-digit theorems carry their frontier certificate hypotheses (hN1 and
-    hTailK/hCert) explicitly in their Lean types.
+  divergences: ""
 
 review:
   status: agent-reviewed
   reviewers:
-    - "Internal adversarial falsifier and cross-model referee agents"
+    - "Internal adversarial falsifier and cross-family referee agents"
   notes: >-
-    Checked by separate internal falsifier and referee agents and audited for
-    standard axioms only across all 128 declarations via Giuga/Verify.lean.
-    Independent mechanical Lean checking and automated editorial review are
-    recorded in Palomar's report. No human mathematician has yet refereed the
-    proof.
+    All 14 proved claims passed blind cross-family statement-fidelity audits
+    (Anthropic against Google formalizer) and axiom verification across all 31
+    compared theorems in Palomar CI plus all 212 declarations in the companion
+    verification archive's VerifyDraft6 receipt. No human mathematician has yet
+    refereed the proof.
 
 alignment:
   namespace: "GiugaChallenge"
@@ -306,5 +294,45 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Conditional transfer theorem deriving 10^40747 < n from hN1 and the depth-6 Route (a) certificate hypotheses."
+    - source: "normal_odd_prime_card_ge_8135"
+      lean: "GiugaChallenge.normal_odd_prime_card_ge_8135"
+      module: "Solution"
+      status: proved
+    - source: "normal_odd_prime_prod_gt_10_pow_40732"
+      lean: "GiugaChallenge.normal_odd_prime_prod_gt_10_pow_40732"
+      module: "Solution"
+      status: proved
+    - source: "normal_odd_prime_mod4_prod_gt_10_pow_40747"
+      lean: "GiugaChallenge.normal_odd_prime_mod4_prod_gt_10_pow_40747"
+      module: "Solution"
+      status: proved
+    - source: "giuga_8138_primes"
+      lean: "GiugaChallenge.giuga_8138_primes"
+      module: "Solution"
+      status: proved
+    - source: "lemma_C_91476_unconditional"
+      lean: "GiugaChallenge.lemma_C_91476_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "giuga_gt_10_pow_36083_unconditional"
+      lean: "GiugaChallenge.giuga_gt_10_pow_36083_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "lemma_C_prod_gt_10_pow_446177_unconditional"
+      lean: "GiugaChallenge.lemma_C_prod_gt_10_pow_446177_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "giuga_gt_10_pow_40747"
+      lean: "GiugaChallenge.giuga_gt_10_pow_40747"
+      module: "Solution"
+      status: proved
+    - source: "normal_odd_prime_min_eq_8135_unconditional"
+      lean: "GiugaChallenge.normal_odd_prime_min_eq_8135_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "thm_normal_min_unconditional"
+      lean: "GiugaChallenge.thm_normal_min_unconditional"
+      module: "Solution"
+      status: proved
 
 acknowledgements: "Built on Lean 4 and Mathlib."
