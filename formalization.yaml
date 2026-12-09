@@ -39,8 +39,7 @@ sources:
     author_endorsement: participated
     note: >-
       All proof discovery, Lean 4 + Mathlib formalization, exact-integer
-      certificates, and internal adversarial reviews were produced by AI
-      research agents built and directed by Tyler B. Hughes. Logged prior-work
+      certificates, and internal adversarial reviews were produced by AI systems built and directed by Tyler B. Hughes. Logged prior-work
       searches through 2026-11-22 (arXiv, zbMATH Open, OEIS, CORE, OpenAlex,
       Zenodo, GitHub, MathOverflow, Math Stack Exchange, and Google Scholar)
       did not find a stronger unconditional counterexample bound or edge-dual
@@ -168,8 +167,7 @@ automation:
   spend_usd: "not tracked"
   notes: >-
     All proof discovery, Lean 4 + Mathlib formalization, exact-integer
-    certificates, and internal adversarial reviews were produced by AI research
-    agents built and directed by Tyler B. Hughes. No human mathematician has
+    certificates, and internal adversarial reviews were produced by AI systems built and directed by Tyler B. Hughes. No human mathematician has
     yet refereed the proof.
 
 fidelity:
