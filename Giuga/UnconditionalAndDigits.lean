@@ -1217,7 +1217,11 @@ theorem routeALiftK_spec (sCard K : ℕ) :
 At any leaf `(p_d, S)`, if a normal odd prime set `P` with `∑ 1/p > 1` hits `S = P.filter (· < p_d)`,
 has `K ≤ (P.filter (p_d ≤ ·)).card`, and satisfies `P.card ≡ 2 [MOD 4]`, then Refinement 2
 upgrades linearly from `K` to `K' = routeALiftK S.card K` without re-solving `η`:
-`(∑ s ∈ S, ln s) + μ * need S + ν * K' - UB(U, E, f, η) ≤ ln (∏ p ∈ P, p)`. -/
+`(∑ s ∈ S, ln s) + μ * need S + ν * K' - UB(U, E, f, η) ≤ ln (∏ p ∈ P, p)`.
+Uses the totalized vertex weight `f(x) = μ / x + ν - Real.log x` for `x > 0` with Lean's
+totalized extension `f(0) = ν` (since `μ / (0 : ℝ) = 0` and `Real.log 0 = 0`); `hU` only
+requires `U` to cover eligible tail primes below `C`, and any auxiliary `0 ∈ U` can only
+increase `edgeDualUB` (weakening/lowering the certified logarithmic lower bound). -/
 theorem lemma_w_refinement2_route_a {P U : Finset ℕ} {E : Finset (ℕ × ℕ)}
     {p_d K : ℕ} {μ ν C : ℝ} {η : ℕ × ℕ → ℝ}
     (hP : IsNormalOddPrimeSet P)
@@ -1257,10 +1261,13 @@ lemma pow_le_pow_of_le {b i j : ℕ} (hb : 1 ≤ b) (hij : i ≤ j) : b ^ i ≤ 
   Nat.pow_le_pow_right hb hij
 
 /-- **40,748-Digit Giuga Counterexample Bound (`Theorem 2(b)`, `10 ^ 40747 < n`)**:
-Combining `hN1` (which rules out `v ≥ 2` via `lemma_C_prod_gt_10_pow_446177` with margin
-`> 400,000` digits) and the depth-6 Route (a) frontier hypothesis `hRouteA` (certifying on
-each normal prefix `S` below `17` that `K_S` tail primes and Refinement 2 parameters
-`(μ_S, ν_S, C_S, U_S, E_S, η_S)` satisfy the lifted log bound `> 40747 * ln 10`),
+Combining `hN1` (which settles the branch of value `v ≥ 2` for the target bound: there
+`lemma_C_prod_gt_10_pow_446177` gives the stronger `10 ^ 446177 < n`, a margin of `> 400,000`
+digits, and the existence of such counterexamples stays open) and the depth-6 Route (a)
+frontier hypotheses `hF` (`F` holds every normal prefix `S` below `17`), `hTailK` (every normal
+set with `∑ 1/p > 1` and prefix `S` has at least `K_S` primes `≥ 17`) and `hCert` (on each
+`S ∈ F`, valid Refinement 2 parameters `(μ_S, ν_S, C_S, U_S, E_S, η_S)` give a lifted log
+bound `> 40747 * ln 10`),
 every counterexample `n` to Giuga's conjecture satisfies `10 ^ 40747 < n`. -/
 theorem cor_giuga_route_a_gt_10_pow_40747
     (hN1 : ∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →

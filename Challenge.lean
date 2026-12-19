@@ -17,26 +17,30 @@ public import Mathlib.Data.Nat.ModEq
 
 Defines Giuga counterexamples (`IsGiugaCounterexample`), normal odd prime sets
 (`IsNormalOddPrimeSet`), the edge-dual linear-programming relaxation primitives
-(`need`, `IsConflictEdge`, `IsTailPrime`, `edgeDualUB`), and the Route (a)
-modulo-4 lifting map (`routeALiftK`), together with 21 compared theorems:
+(`need`, `IsConflictEdge`, `IsTailPrime`, `IsIndependent`, `edgeDualUB`), the Route (a)
+modulo-4 lifting map (`routeALiftK`) and the seven-rule local class
+(`IsSevenRuleLocalSet`), together with 28 compared theorems. It also names two
+open propositions, `GiugaConjecture` and `GiugaValueOneConjecture`; no theorem
+here asserts or refutes either of them.
 
-- **Unconditional counterexample lower bounds** (zero external hypotheses):
-  `unconditional_normal_set_575`, `giuga_unconditional_578_primes`,
-  `giuga_unconditional_gt_10_pow_1803`.
-- **Unconditional ceiling witnesses** (pure-kernel exact witnesses):
-  `exists_normal_odd_prime_set_8135` (`8,135` primes, `40,733` digits),
-  `exists_ceiling_witness_8138` (`8,138` primes, `40,751` digits, all 7 local rules).
-- **Unconditional Lemma W & Lemma C structural theorems**:
+- **Counterexample lower bounds** (hypothesis: `n` is a Giuga counterexample):
+  `giuga_unconditional_578_primes`, `giuga_unconditional_gt_10_pow_1803`,
+  `giuga_8138_primes`, `giuga_gt_10_pow_36083_unconditional`,
+  `giuga_gt_10_pow_40747`.
+- **Normal-set bounds**: `unconditional_normal_set_575`,
+  `normal_odd_prime_card_ge_8135`, `normal_odd_prime_prod_gt_10_pow_40732`,
+  `normal_odd_prime_mod4_prod_gt_10_pow_40747`, `odd_prime_8135_ge_83341`.
+- **Exact witnesses and minima**: `exists_normal_odd_prime_set_8135`,
+  `exists_ceiling_witness_8138`, `normal_odd_prime_min_eq_8135_unconditional`,
+  `thm_normal_min_unconditional`.
+- **Lemma W structural theorems**: `edge_dual_le_ub_of_independent`,
   `lemma_w_edge_dual_count`, `lemma_w_edge_dual_prod`, `lemma_w_frontier_count`,
-  `lemma_w_refinement2_strict`, `lemma_w_refinement2_route_a`,
-  `lemma_C_general`, `odd_prime_8135_ge_83341`.
-- **Unconditional local obstruction rules**:
-  `giuga_reciprocity_rule`, `giuga_residue_mod_8`, `giuga_exactness_rule`,
-  `giuga_card_mod_eight`.
-- **Explicitly parameterized conditional transfer theorems** (taking the
-  external depth-6 exact-integer certificate hypotheses explicitly):
-  `lemma_C_91476`, `cor_giuga_8138_primes`, `cor_giuga_gt_10_pow_36083`,
-  `lemma_C_prod_gt_10_pow_446177`, `cor_giuga_route_a_gt_10_pow_40747`.
+  `lemma_w_refinement1`, `lemma_w_refinement2`, `lemma_w_refinement2_strict`,
+  `lemma_w_refinement2_route_a`.
+- **Local obstruction rules**: `giuga_reciprocity_rule`, `giuga_residue_mod_8`,
+  `giuga_exactness_rule`, `giuga_card_mod_eight`.
+- **Transfer theorems taking the normal-set floor `hN1` as a hypothesis**:
+  `cor_giuga_8138_primes`, `cor_giuga_gt_10_pow_36083`.
 -/
 
 @[expose] public section
@@ -49,6 +53,16 @@ open scoped BigOperators
 `∑_{k=1}^{n-1} k^(n-1) ≡ n - 1 [MOD n]`. -/
 def IsGiugaCounterexample (n : ℕ) : Prop :=
   2 ≤ n ∧ ¬ Nat.Prime n ∧ (∑ k ∈ Finset.Ico 1 n, k ^ (n - 1)) ≡ n - 1 [MOD n]
+
+/-- Giuga's conjecture (open): no integer is a counterexample in the sense of
+`IsGiugaCounterexample`. This is only a named proposition; nothing here asserts it. -/
+def GiugaConjecture : Prop :=
+  ∀ n : ℕ, ¬ IsGiugaCounterexample n
+
+/-- Giuga's conjecture at value one (open): no counterexample `n` satisfies
+`∑_{p ∣ n} n / p = n + 1`. This is only a named proposition; nothing here asserts it. -/
+def GiugaValueOneConjecture : Prop :=
+  ∀ n : ℕ, IsGiugaCounterexample n → ∑ p ∈ n.primeFactors, n / p ≠ n + 1
 
 /-- A finite set `P` of odd primes is normal when no prime `q ∈ P` divides `r - 1`
 for any larger prime `r ∈ P`. -/
@@ -67,6 +81,11 @@ def IsConflictEdge (q r : ℕ) : Prop :=
 and `¬ (s ∣ x - 1)` for every `s ∈ S`. -/
 def IsTailPrime (S : Finset ℕ) (p_d x : ℕ) : Prop :=
   Nat.Prime x ∧ Odd x ∧ p_d ≤ x ∧ ∀ s ∈ S, ¬ (s ∣ x - 1)
+
+/-- A vertex subset `A` is independent with respect to edge set `E` when no edge of `E`
+has both endpoints in `A`. -/
+def IsIndependent (E : Finset (ℕ × ℕ)) (A : Finset ℕ) : Prop :=
+  ∀ e ∈ E, ¬ (e.1 ∈ A ∧ e.2 ∈ A)
 
 /-- The edge-dual upper bound on vertex set `U`, edge set `E`, vertex weights `w`,
 and dual edge variables `η`. -/
@@ -121,6 +140,13 @@ theorem exists_ceiling_witness_8138 :
       (∏ p ∈ W, p) < 10 ^ 40751 := by
   sorry
 
+/-- General edge-dual upper bound for any independent subset `A ⊆ U`. -/
+theorem edge_dual_le_ub_of_independent {U A : Finset ℕ} {E : Finset (ℕ × ℕ)}
+    {w : ℕ → ℝ} {η : ℕ × ℕ → ℝ}
+    (hsub : A ⊆ U) (hind : IsIndependent E A) (hη : ∀ e ∈ E, 0 ≤ η e) :
+    (∑ x ∈ A, w x) ≤ edgeDualUB U E w η := by
+  sorry
+
 /-- Lemma W, Form (E) (Edge-Dual Count Bound). -/
 theorem lemma_w_edge_dual_count {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
     {p_d : ℕ} {Λ : ℝ} {η : ℕ × ℕ → ℝ}
@@ -150,8 +176,10 @@ theorem lemma_w_edge_dual_prod {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
       ∑ x ∈ T, Real.log (x : ℝ) := by
   sorry
 
-/-- Complete Frontier Theorem combining Lemma W Form (E) count certificates across all
-normal prefixes below `p_d`. -/
+/-- Complete Frontier Theorem combining Lemma W Form (E) count certificates over a finite
+cover `F` containing every normal odd prime set below `p_d`. Every member `S ∈ F` (including
+any extra sets beyond normal odd prime prefixes) enters `min_{S ∈ F} (|S| + B S)`, so extra
+members can only lower the certified bound. -/
 theorem lemma_w_frontier_count {p_d : ℕ} {F : Finset (Finset ℕ)}
     (hF : ∀ S : Finset ℕ, IsNormalOddPrimeSet S → (∀ s ∈ S, s < p_d) → S ∈ F)
     (Λ : Finset ℕ → ℝ) (U : Finset ℕ → Finset ℕ) (E : Finset ℕ → Finset (ℕ × ℕ))
@@ -170,7 +198,45 @@ theorem lemma_w_frontier_count {p_d : ℕ} {F : Finset (Finset ℕ)}
         (fun S => S.card + B S) ≤ P.card := by
   sorry
 
-/-- Lemma W, Refinement 2 (strict `>` form when `0 < μ`). -/
+/-- Lemma W, Refinement 1 (scaled count weights `Λ / x - 1`). -/
+theorem lemma_w_refinement1 {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
+    {p_d : ℕ} {Λ : ℝ} {η : ℕ × ℕ → ℝ}
+    (hT : IsNormalOddPrimeSet T)
+    (hTail : ∀ x ∈ T, IsTailPrime S p_d x)
+    (hneed : need S < ∑ x ∈ T, (1 : ℝ) / (x : ℝ))
+    (hΛ : 0 < Λ)
+    (hU : ∀ x, IsTailPrime S p_d x → (x : ℝ) < Λ → x ∈ U)
+    (hE : ∀ e ∈ E, e.1 ∈ U ∧ e.2 ∈ U ∧ IsConflictEdge e.1 e.2)
+    (hη : ∀ e ∈ E, 0 ≤ η e) :
+    Λ * need S - edgeDualUB U E (fun x => Λ / (x : ℝ) - 1) η < (T.card : ℝ) := by
+  sorry
+
+/-- Lemma W, Refinement 2 (exact `≤` form with `0 ≤ μ`). Uses totalized vertex weight
+`w(x) = μ / x + ν - Real.log x` for `x > 0` with Lean's totalized extension `w(0) = ν`
+(since `μ / (0 : ℝ) = 0` and `Real.log 0 = 0`); `hU` only requires `U` to cover eligible tail
+primes below `C`, and any auxiliary `0 ∈ U` adds a nonnegative contribution
+`max 0 (ν - ∑_{e ∋ 0} η e)` to `edgeDualUB`, weakening (lowering) the certified bound. -/
+theorem lemma_w_refinement2 {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
+    {p_d K : ℕ} {μ ν C : ℝ} {η : ℕ × ℕ → ℝ}
+    (hT : IsNormalOddPrimeSet T)
+    (hTail : ∀ x ∈ T, IsTailPrime S p_d x)
+    (hneed : need S < ∑ x ∈ T, (1 : ℝ) / (x : ℝ))
+    (hK : K ≤ T.card)
+    (hμ : 0 ≤ μ) (hν : 0 ≤ ν) (hC : 0 < C)
+    (hfC : μ / C + ν - Real.log C ≤ 0)
+    (hU : ∀ x, IsTailPrime S p_d x → (x : ℝ) < C → x ∈ U)
+    (hE : ∀ e ∈ E, e.1 ∈ U ∧ e.2 ∈ U ∧ IsConflictEdge e.1 e.2)
+    (hη : ∀ e ∈ E, 0 ≤ η e) :
+    μ * need S + ν * (K : ℝ) -
+        edgeDualUB U E (fun x => μ / (x : ℝ) + ν - Real.log (x : ℝ)) η ≤
+      ∑ x ∈ T, Real.log (x : ℝ) := by
+  sorry
+
+/-- Lemma W, Refinement 2 (strict `<` form when `0 < μ`). Uses totalized vertex weight
+`w(x) = μ / x + ν - Real.log x` for `x > 0` with Lean's totalized extension `w(0) = ν`
+(since `μ / (0 : ℝ) = 0` and `Real.log 0 = 0`); `hU` only requires `U` to cover eligible tail
+primes below `C`, and any auxiliary `0 ∈ U` adds a nonnegative contribution
+`max 0 (ν - ∑_{e ∋ 0} η e)` to `edgeDualUB`, weakening (lowering) the certified bound. -/
 theorem lemma_w_refinement2_strict {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
     {p_d K : ℕ} {μ ν C : ℝ} {η : ℕ × ℕ → ℝ}
     (hT : IsNormalOddPrimeSet T)
@@ -187,7 +253,11 @@ theorem lemma_w_refinement2_strict {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)
       ∑ x ∈ T, Real.log (x : ℝ) := by
   sorry
 
-/-- Lemma W Refinement 2 with Route (a) modulo-4 linear lift. -/
+/-- Lemma W Refinement 2 with Route (a) modulo-4 linear lift. Uses totalized vertex weight
+`w(x) = μ / x + ν - Real.log x` for `x > 0` with Lean's totalized extension `w(0) = ν`
+(since `μ / (0 : ℝ) = 0` and `Real.log 0 = 0`); `hU` only requires `U` to cover eligible tail
+primes below `C`, and any auxiliary `0 ∈ U` adds a nonnegative contribution
+`max 0 (ν - ∑_{e ∋ 0} η e)` to `edgeDualUB`, weakening (lowering) the certified bound. -/
 theorem lemma_w_refinement2_route_a {P U : Finset ℕ} {E : Finset (ℕ × ℕ)}
     {p_d K : ℕ} {μ ν C : ℝ} {η : ℕ × ℕ → ℝ}
     (hP : IsNormalOddPrimeSet P)
@@ -204,17 +274,6 @@ theorem lemma_w_refinement2_route_a {P U : Finset ℕ} {E : Finset (ℕ × ℕ)}
     (∑ s ∈ S, Real.log (s : ℝ)) + μ * need S + ν * (K' : ℝ) -
         edgeDualUB U E (fun x => μ / (x : ℝ) + ν - Real.log (x : ℝ)) η ≤
       Real.log (∏ p ∈ P, (p : ℝ)) := by
-  sorry
-
-/-- General Lemma C: threshold-1 normal-set bound `N₁` and `#{odd primes < q} < N₁`
-imply `N₁ + q ≤ P.card` whenever `∑_{p ∈ P} 1/p > 2`. -/
-theorem lemma_C_general {N₁ q : ℕ}
-    (hN1 : ∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
-      N₁ ≤ P.card)
-    (hq : ((Finset.range q).filter (fun p => Nat.Prime p ∧ Odd p)).card < N₁)
-    {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
-    (hsum : (2 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) :
-    N₁ + q ≤ P.card := by
   sorry
 
 /-- Unconditional 8,135th odd prime lower bound: every finite set of at least `8,135` odd primes
@@ -252,16 +311,6 @@ theorem giuga_card_mod_eight {n v : ℕ} (hn : IsGiugaCounterexample n)
     n.primeFactors.card ≡ v + 1 [MOD 8] := by
   sorry
 
-/-- Instantiated Lemma C (parameterized by `hN1`): every normal odd prime set with
-reciprocal sum `> 2` has at least `91,476` primes. -/
-theorem lemma_C_91476
-    (hN1 : ∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
-      8135 ≤ P.card)
-    {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
-    (hsum : (2 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) :
-    91476 ≤ P.card := by
-  sorry
-
 /-- Conditional 8,138-prime counterexample bound (parameterized by `hN1`). -/
 theorem cor_giuga_8138_primes
     (hN1 : ∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
@@ -278,46 +327,6 @@ theorem cor_giuga_gt_10_pow_36083
     {n : ℕ} (hn : IsGiugaCounterexample n) :
     10 ^ 36083 < n := by
   sorry
-
-/-- Conditional Lemma C product bound (`10 ^ 446177 < ∏ P`) for reciprocal sum `> 2`,
-parameterized by `hN1`. -/
-theorem lemma_C_prod_gt_10_pow_446177
-    (hN1 : ∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
-      8135 ≤ P.card)
-    {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
-    (hsum : (2 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) :
-    10 ^ 446177 < ∏ p ∈ P, p := by
-  sorry
-
-/-- Conditional 40,748-digit counterexample bound (`10 ^ 40747 < n`), parameterized by `hN1`
-and the depth-6 Route (a) frontier certificate hypotheses. -/
-theorem cor_giuga_route_a_gt_10_pow_40747
-    (hN1 : ∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
-      8135 ≤ P.card)
-    {F : Finset (Finset ℕ)}
-    (hF : ∀ S : Finset ℕ, IsNormalOddPrimeSet S → (∀ s ∈ S, s < 17) → S ∈ F)
-    (K : Finset ℕ → ℕ)
-    (μ ν C : Finset ℕ → ℝ)
-    (U : Finset ℕ → Finset ℕ)
-    (E : Finset ℕ → Finset (ℕ × ℕ))
-    (η : Finset ℕ → ℕ × ℕ → ℝ)
-    (hTailK : ∀ P : Finset ℕ, IsNormalOddPrimeSet P →
-      (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
-      K (P.filter (· < 17)) ≤ (P.filter (17 ≤ ·)).card)
-    (hCert : ∀ S ∈ F,
-      0 ≤ μ S ∧ 0 ≤ ν S ∧ 0 < C S ∧
-      μ S / C S + ν S - Real.log (C S) ≤ 0 ∧
-      (∀ x, IsTailPrime S 17 x → (x : ℝ) < C S → x ∈ U S) ∧
-      (∀ e ∈ E S, e.1 ∈ U S ∧ e.2 ∈ U S ∧ IsConflictEdge e.1 e.2) ∧
-      (∀ e ∈ E S, 0 ≤ η S e) ∧
-      (40747 : ℝ) * Real.log 10 <
-        (∑ s ∈ S, Real.log (s : ℝ)) + μ S * need S +
-          ν S * (routeALiftK S.card (K S) : ℝ) -
-          edgeDualUB (U S) (E S) (fun x => μ S / (x : ℝ) + ν S - Real.log (x : ℝ)) (η S))
-    {n : ℕ} (hn : IsGiugaCounterexample n) :
-    10 ^ 40747 < n := by
-  sorry
-
 
 /-- Membership predicate for the seven-rule value-one local class of Section 4.4. -/
 def IsSevenRuleLocalSet (P : Finset ℕ) : Prop :=
@@ -353,21 +362,9 @@ theorem giuga_8138_primes {n : ℕ} (hn : IsGiugaCounterexample n) :
     8138 ≤ n.primeFactors.card := by
   sorry
 
-/-- Unconditional Lemma C factor-count floor (`91,476 ≤ |P|` for `∑ 1/p > 2`). -/
-theorem lemma_C_91476_unconditional {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
-    (hsum : (2 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) :
-    91476 ≤ P.card := by
-  sorry
-
 /-- Unconditional BBBG Open Problem 5 bound (`10 ^ 36083 < n`). -/
 theorem giuga_gt_10_pow_36083_unconditional {n : ℕ} (hn : IsGiugaCounterexample n) :
     10 ^ 36083 < n := by
-  sorry
-
-/-- Unconditional Lemma C product bound (`10 ^ 446177 < ∏ P` for `∑ 1/p > 2`). -/
-theorem lemma_C_prod_gt_10_pow_446177_unconditional {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
-    (hsum : (2 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) :
-    10 ^ 446177 < ∏ p ∈ P, p := by
   sorry
 
 /-- Unconditional Theorem 2: every Giuga counterexample satisfies `10 ^ 40747 < n` (≥ 40,748 digits). -/
@@ -383,8 +380,14 @@ theorem normal_odd_prime_min_eq_8135_unconditional :
         (1 : ℝ) < (∑ p ∈ G, (1 : ℝ) / (p : ℝ)) ∧ G.card = 8135 := by
   sorry
 
-/-- Unconditional Theorem 3: exact normal-set minima (`8,135` primes, `40,733` digits) and
-seven-rule value-one local class minima (`8,138` primes, `40,748`–`40,750` digits attained by `W_321169`). -/
+/-- Unconditional Theorem 3: exact normal-set minima (`8,135` primes; every such set has
+product above `10 ^ 40732`, and some set of `8,135` primes has `40,733` digits) and
+seven-rule value-one local class minima (`8,138` primes; every member has product above
+`10 ^ 40747`). The final existential asserts only that some seven-rule local set `W` of
+`8,138` primes has product strictly between `10 ^ 40749` and `10 ^ 40750` (exactly
+`40,750` digits) and `((∏ W) / 5) % 5 = 2` (the Giuga cofactor failure at `p = 5`
+additionally uses `5 ∣ ∏ W`, proved in the library for the concrete witness rather
+than exported in this statement). -/
 theorem thm_normal_min_unconditional :
     ((∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
         8135 ≤ P.card ∧ 10 ^ 40732 < ∏ p ∈ P, p) ∧

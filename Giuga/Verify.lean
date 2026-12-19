@@ -10,9 +10,9 @@ public import Giuga
 /-!
 # Axiom Verification Audit for `Giuga`
 
-Prints the Lean 4 kernel axioms used by every public theorem and lemma across all five
-modules of `Giuga` (`128` declarations total). A clean audit must show ONLY Lean's standard
-axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`,
+Prints the Lean 4 kernel axioms used by every explicitly queried public theorem and lemma across the five
+base modules of `Giuga` and the `Giuga.MaxLean*` modules (`212` declarations total). A clean
+audit must show ONLY Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`,
 `Lean.trustCompiler`, or any custom axiom.
 -/
 
@@ -153,3 +153,89 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.
 #print axioms Giuga.normal_odd_prime_min_eq_8135
 #print axioms Giuga.ceilingWitness8138_spec
 #print axioms Giuga.exists_ceiling_witness_8138
+
+-- Module 6: Max-Lean leaf/core split verifier, soundness and certificates (MaxLean*.lean)
+#print axioms Giuga.MaxLean.hasDerivAt_polyAtanh
+#print axioms Giuga.MaxLean.sum_two_mul_even_pow
+#print axioms Giuga.MaxLean.polyAtanh_le_log
+#print axioms Giuga.MaxLean.log_le_polyAtanh_upper
+#print axioms Giuga.MaxLean.log2_lower_bound
+#print axioms Giuga.MaxLean.log10_upper_bound
+#print axioms Giuga.MaxLean.bitLenBase_spec
+#print axioms Giuga.MaxLean.nat_div_le_real_div
+#print axioms Giuga.MaxLean.twiceAtanh6_le_log
+#print axioms Giuga.MaxLean.logLowerWithExp_le_log
+#print axioms Giuga.MaxLean.checkL1_ok
+#print axioms Giuga.MaxLean.checkL2_ok
+#print axioms Giuga.MaxLean.checkL3_ok
+#print axioms Giuga.MaxLean.checkL4_ok
+#print axioms Giuga.MaxLean.checkL5_ok
+#print axioms Giuga.MaxLean.periodicMaskML_eq
+#print axioms Giuga.MaxLean.smallOddPrimes103_valid
+#print axioms Giuga.MaxLean.foldl_sieve325078_sound
+#print axioms Giuga.MaxLean.sieveComp325078_false_of_odd_prime
+#print axioms Giuga.MaxLean.testBit_killPrime_false
+#print axioms Giuga.MaxLean.survMaskPrefix_testBit_of_tail
+#print axioms Giuga.MaxLean.survMaskPrefix_lt
+#print axioms Giuga.MaxLean.sumPow2_eq_sum_maskOddSet
+#print axioms Giuga.MaxLean.four_pow_eq_two_pow
+#print axioms Giuga.MaxLean.shiftRight_two_mul
+#print axioms Giuga.MaxLean.and_mask_two_mul
+#print axioms Giuga.MaxLean.Trie4.wf_zero
+#print axioms Giuga.MaxLean.Trie4.getA_zero
+#print axioms Giuga.MaxLean.Trie4.getB_zero
+#print axioms Giuga.MaxLean.Trie4.wf_singleton
+#print axioms Giuga.MaxLean.Trie4.sumA_singleton
+#print axioms Giuga.MaxLean.Trie4.sumB_singleton
+#print axioms Giuga.MaxLean.Trie4.wf_merge
+#print axioms Giuga.MaxLean.Trie4.sumA_merge
+#print axioms Giuga.MaxLean.Trie4.sumB_merge
+#print axioms Giuga.MaxLean.Trie4.getA_node
+#print axioms Giuga.MaxLean.Trie4.getB_node
+#print axioms Giuga.MaxLean.Trie4.getA_singleton
+#print axioms Giuga.MaxLean.Trie4.getB_singleton
+#print axioms Giuga.MaxLean.Trie4.getA_merge
+#print axioms Giuga.MaxLean.Trie4.getB_merge
+#print axioms Giuga.MaxLean.maskOddSet_pow4_split
+#print axioms Giuga.MaxLean.Trie4.checkCap_sound
+#print axioms Giuga.MaxLean.LeafRes.toTrie_wf
+#print axioms Giuga.MaxLean.LeafRes.getA_toTrie
+#print axioms Giuga.MaxLean.LeafRes.getB_toTrie
+#print axioms Giuga.MaxLean.LeafRes.sumA_toTrie
+#print axioms Giuga.MaxLean.LeafRes.sumB_toTrie
+#print axioms Giuga.MaxLean.LeafRes.merge_spec
+#print axioms Giuga.MaxLean.maskOddSet_or_of_and_zero
+#print axioms Giuga.MaxLean.maskOddSet_one_shiftLeft
+#print axioms Giuga.MaxLean.leaf_edge_ineq
+#print axioms Giuga.MaxLean.evalLeafEasy_sound
+#print axioms Giuga.MaxLean.evalCoreEasy_sound
+#print axioms Giuga.MaxLean.evalLeafCrit_sound
+#print axioms Giuga.MaxLean.evalCoreCrit_sound
+#print axioms Giuga.MaxLean.maskOddSet_sub_split
+#print axioms Giuga.MaxLean.split_dual_bound
+#print axioms Giuga.MaxLean.checkEasyLeaf_sound
+#print axioms Giuga.MaxLean.checkCritLeaf_sound
+#print axioms Giuga.MaxLean.allRange_checkTrial321169
+#print axioms Giuga.MaxLean.prime_321169
+#print axioms Giuga.MaxLean.allRange_checkTrial6691
+#print axioms Giuga.MaxLean.prime_6691
+#print axioms Giuga.MaxLean.evalProdLight_sound
+#print axioms Giuga.MaxLean.checkSmallerLight_eq_true
+#print axioms Giuga.MaxLean.smallerLight_core
+#print axioms Giuga.MaxLean.sum_recip_ne_one_of_primes
+#print axioms Giuga.MaxLean.smallerLight_extract
+#print axioms Giuga.MaxLean.smallerCeilingWitness8138_spec
+#print axioms Giuga.MaxLean.prodSurvivor83341_952_gt_10_pow_40747
+#print axioms Giuga.MaxLean.prod_gt_10_pow_40747_of_card_ge_9086
+#print axioms Giuga.MaxLean.normal_five_leaf_partition
+#print axioms Giuga.MaxLean.normal_odd_prime_master
+#print axioms Giuga.MaxLean.normal_odd_prime_card_ge_8135
+#print axioms Giuga.MaxLean.normal_odd_prime_prod_gt_10_pow_40732
+#print axioms Giuga.MaxLean.normal_odd_prime_mod4_prod_gt_10_pow_40747
+#print axioms Giuga.MaxLean.giuga_8138_primes
+#print axioms Giuga.MaxLean.lemma_C_91476_unconditional
+#print axioms Giuga.MaxLean.giuga_gt_10_pow_36083_unconditional
+#print axioms Giuga.MaxLean.lemma_C_prod_gt_10_pow_446177_unconditional
+#print axioms Giuga.MaxLean.giuga_gt_10_pow_40747
+#print axioms Giuga.MaxLean.normal_odd_prime_min_eq_8135_unconditional
+#print axioms Giuga.MaxLean.thm_normal_min_unconditional

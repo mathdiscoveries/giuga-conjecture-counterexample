@@ -23,8 +23,9 @@ Faithful Lean 4 formalization of `ceiling-1.md` Sections 3 and 4:
   `native_decide`, standard axioms only!) via a GMP-accelerated 60-prime bitmask sieve and
   16-step SWAR popcount showing `#{odd primes < 83341} ≤ 8134 < 8135`.
 - **Lemma C — Instantiated** (`lemma_C_91476`) and **8,138-Prime Corollary**
-  (`cor_giuga_8138_primes`): explicitly parameterized by the hypothesis `hN1` representing
-  the externally dual-graded `gi-lw-1` depth-6 Lemma W certificate (`N₁ ≥ 8135`).
+  (`cor_giuga_8138_primes`): explicitly parameterized by the normal-set floor hypothesis `hN1`
+  (`N₁ ≥ 8135`), which is discharged unconditionally inside Lean by
+  `Giuga.MaxLean.normal_odd_prime_card_ge_8135`.
 - **Section 4 Rules (100% unconditional)**:
   - Quadratic Reciprocity rule (`giuga_reciprocity_rule`):
     `#{p ∣ n : p ≡ 3 (mod 4)} % 4 ∈ {0, 1}`;
@@ -689,10 +690,10 @@ theorem odd_prime_8135_ge_83341 {Q : Finset ℕ}
 
 /-! ### Part 3: Lemma C (Instantiated) and 8,138-Prime Corollary -/
 
-/-- **Lemma C (Instantiated, `ceiling-1.md` Section 3)**:
-Parameterized explicitly by `hN1` (the `N₁ ≥ 8135` bound from the externally dual-graded
-`gi-lw-1` depth-6 Lemma W certificate), every normal odd prime set with reciprocal sum `> 2`
-has at least `91,476` members (`8135 + 83341 = 91476`). -/
+/-- **Lemma C (Instantiated)**:
+Parameterized explicitly by the normal-set floor hypothesis `hN1` (`N₁ ≥ 8135`, discharged
+unconditionally inside Lean by `Giuga.MaxLean.normal_odd_prime_card_ge_8135`), every normal odd
+prime set with reciprocal sum `> 2` has at least `91,476` members (`8135 + 83341 = 91476`). -/
 theorem lemma_C_91476
     (hN1 : ∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
       8135 ≤ P.card)
@@ -701,10 +702,11 @@ theorem lemma_C_91476
     91476 ≤ P.card :=
   lemma_C_general hN1 odd_prime_card_lt_83341 hP hsum
 
-/-- **8,138-Prime Corollary (`ceiling-1.md` Section 3)**:
-Parameterized explicitly by `hN1` (the `N₁ ≥ 8135` bound from the externally dual-graded
-`gi-lw-1` depth-6 Lemma W certificate), every counterexample to Giuga's conjecture has
-at least `8,138` prime factors (combining `hN1`, `lemma_C_91476`, and K7 `m ≡ v + 1 [MOD 4]`). -/
+/-- **8,138-Prime Corollary**:
+Parameterized explicitly by the normal-set floor hypothesis `hN1` (`N₁ ≥ 8135`, discharged
+unconditionally inside Lean by `Giuga.MaxLean.normal_odd_prime_card_ge_8135`), every
+counterexample to Giuga's conjecture has at least `8,138` prime factors (combining `hN1`,
+`lemma_C_91476`, and K7 `m ≡ v + 1 [MOD 4]`). -/
 theorem cor_giuga_8138_primes
     (hN1 : ∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
       8135 ≤ P.card)

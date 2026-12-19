@@ -399,12 +399,16 @@ def evalCoreCrit : Nat → Nat → Nat → CoreRes
         let sR := evalCoreCrit d (cnt - half) (words >>> shift)
         ⟨Trie4.merge sL.trie sR.trie, sL.sumA + sR.sumA, sL.sumB + sR.sumB, sL.ok && sR.ok⟩
 
-/-- Pure-kernel verifier for the critical leaf `L5 = {5, 7, 13}` (`C = 325,078`, `Q_CRIT = 10^8`),
-simultaneously certifying:
-- `8,132 ≤ |T|` (hence `8,135 ≤ |P|`),
-- `40,732 * log 10 < log N(P)` (hence `10^40732 < N(P)` for every normal set),
-- `40,747 * log 10 < log N(P)` when `|T| ≥ 8,135` (Route (a), hence `10^40747 < n`),
-- `μ / C + ν ≤ log C` at the cutoff `C = 325,078`. -/
+/-- Pure-kernel verifier for the critical leaf `L5 = {5, 7, 13}` (`C = 325,078`, `Q_CRIT = 10^8`).
+Restricted to a normal odd prime set `P` lying in leaf `L5` (`P ∩ {p < 17} = {5, 7, 13}`) with
+reciprocal sum `∑_{p ∈ P} 1 / p > 1` (and tail `T = P \ {5, 7, 13}`), the certificate simultaneously
+checks:
+- `8,132 ≤ |T|` (hence `8,135 ≤ |P|` in leaf `L5`),
+- `40,732 * log 10 < log N(P)` (hence `10 ^ 40732 < N(P)` in leaf `L5`),
+- `40,747 * log 10 < log N(P)` under the Route (a) lift `|T| ≥ 8,135` (hence `10 ^ 40747 < N(P)` in leaf `L5`),
+- `μ / C + ν ≤ log C` at the cutoff `C = 325,078`.
+The corresponding global normal-set and Giuga-counterexample bounds follow from the five-leaf
+partition argument and counterexample reductions in `Giuga/MaxLean.lean`. -/
 def checkCritLeaf (leafD leafCnt leafPacked coreD coreCnt corePacked : Nat) : Bool :=
   let surv := survMaskPrefix 8 162539 false true true true
   let sumWA := sumPow2 wCritA 18 0 surv

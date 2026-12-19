@@ -5,7 +5,11 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Giuga
+public import Giuga.Defs
+public import Giuga.LemmaW
+public import Giuga.CeilingAndRules
+public import Giuga.UnconditionalAndDigits
+public import Giuga.Witness8135
 public import Giuga.MaxLeanEngine
 public import Giuga.MaxLeanLog
 

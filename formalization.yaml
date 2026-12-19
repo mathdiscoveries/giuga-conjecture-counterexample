@@ -4,19 +4,22 @@ version: "v0.4"
 project:
   name: "How Many Prime Factors Could a Counterexample to Giuga's Conjecture Have?"
   description: >-
-    Unconditional pure-kernel Lean 4.35 + Mathlib formalization proving that every
-    counterexample n to Giuga's conjecture (1950) has at least 8,138 distinct prime
-    divisors and satisfies n > 10^40747 (at least 40,748 decimal digits), improving
-    Borwein, Maitland, and Skerritt (4,771 divisors, 19,908 digits). Eliminates all
-    external certificate hypotheses via an internal five-leaf adaptive case split below
-    17 verified by pure definitional reduction (rfl). Also proves exact normal-set
-    minima (8,135 primes, 40,733 digits, attained by greedy witness G), seven-rule
-    value-one local class minima (8,138 primes, 40,748--40,750 digits attained at
-    40,750 by W_321169), Lemma W edge-dual bounds, Lemma C (91,476 primes / 10^446177
-    for reciprocal sum > 2), and the mod-8 congruence. Covers all 7/7 main results
-    and 14/14 proved preprint claims (212 audited declarations, 31 compared theorems,
-    zero sorry, zero native_decide, standard axioms only). Existence remains open.
-    Unrefereed AI-assisted work directed by Tyler B. Hughes.
+    Lean 4 (v4.35.0) + Mathlib formalization of lower bounds for
+    counterexamples to Giuga's conjecture (1950), which asserts that no
+    composite n >= 2 satisfies 1^(n-1) + 2^(n-1) + ... + (n-1)^(n-1) = -1
+    (mod n). All 28 compared theorems are proved with zero sorry, zero
+    native_decide, and only the axioms propext, Classical.choice, and
+    Quot.sound. Every counterexample has at least 8,138 distinct prime factors
+    and exceeds 10^40747, so it has at least 40,748 decimal digits. Every
+    normal odd prime set with reciprocal sum greater than 1 has at least 8,135
+    elements and product greater than 10^40732, with 8,135 attained
+    existentially via a concrete library witness. A seven-rule local class
+    of normal odd prime sets, defined by local conditions modeled on value-one
+    counterexamples (excluding 3, strict < 1 leave-one-out sum, and mod-4/8
+    congruences), has minimum size 8,138, likewise attained existentially. Further compared results
+    include edge-dual relaxation bounds (Lemma W), congruence rules modulo 4
+    and 8, and the fact that any 8,135 odd primes include one at least 83,341.
+    Whether a counterexample exists remains open.
     https://mathdiscoveries.org/results/giuga
   authors:
     - "Tyler B. Hughes"
@@ -34,12 +37,12 @@ sources:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/giuga"
     type: paper
-    location: "https://mathdiscoveries.org/results/giuga"
+    location: "Companion page, working paper, exact integer checker, and prior-work search log at https://mathdiscoveries.org/results/giuga"
     relationship: formalizes
     author_endorsement: participated
     note: >-
       All proof discovery, Lean 4 + Mathlib formalization, exact-integer
-      certificates, and internal adversarial reviews were produced by AI systems built and directed by Tyler B. Hughes. Logged prior-work
+      certificates, and internal adversarial reviews were produced by AI systems. Logged prior-work
       searches through 2026-11-22 (arXiv, zbMATH Open, OEIS, CORE, OpenAlex,
       Zenodo, GitHub, MathOverflow, Math Stack Exchange, and Google Scholar)
       did not find a stronger unconditional counterexample bound or edge-dual
@@ -54,10 +57,11 @@ sources:
     location: "Ist. Lombardo Sci. Lett., Rend., Cl. Sci. Mat. Natur., III. Ser. 14(83) (1951), 511-518"
     relationship: background
     note: >-
-      zbMATH review read (Zbl 0045.01801; also dated 1950 in secondary
-      literature); original Italian text unread [to check]. Origin of Giuga's
-      primality conjecture, the Carmichael + Giuga divisor reduction, and the
-      > 1,000-digit bound.
+      Secondary attribution and zbMATH record (Zbl 0045.01801) checked;
+      original Italian primary text unavailable/unread (Bedocchi 1985,
+      pp. 229-230 cites 1950 and pp. 516-519). Poses Giuga's conjecture and
+      introduces the prime-divisor characterization and normal-set reduction
+      credited in Giuga/Defs.lean.
   - title: "Note on a conjecture on prime numbers"
     authors:
       - "Edmondo Bedocchi"
@@ -81,9 +85,23 @@ sources:
     location: "The American Mathematical Monthly 103(1) (1996), 40-50"
     relationship: background
     note: >-
-      Read in full (pp. 40-50). Proves the modulo-4 count congruence
-      m = v + 1 (mod 4), establishes 3,459 primes / 13,887 digits, and states
-      Open Problem 5 (36,069 digits / normal-set ceiling).
+      Read in full (pp. 40-50). Reviews Giuga's 1950 conjecture and > 1,000-digit
+      bound, proves the modulo-4 count congruence m = v + 1 (mod 4), establishes
+      3,459 primes / 13,887 digits, and states Open Problem 5 (36,069 digits /
+      normal-set ceiling).
+  - title: "Un metodo euristico per la soluzione della congettura di Giuga"
+    authors:
+      - "Laerte Sorini"
+    id: "https://ora.uniurb.it/handle/11576/2677336"
+    type: paper
+    location: "Quaderni di Economia, Matematica e Statistica 68, Università di Urbino (2001); CORE 88825444"
+    relationship: background
+    note: >-
+      Abstract only checked via University of Urbino repository and CORE record
+      88825444; full primary text unread. Title explicitly describes the method
+      as heuristic; secondary summaries report a bound near 10^36067 (noted in
+      Giuga/UnconditionalAndDigits.lean for historical comparison only; no
+      theorem or priority claim here depends on it).
   - title: "Computation of an improved lower bound to Giuga's primality conjecture"
     authors:
       - "Jonathan Borwein"
@@ -103,47 +121,123 @@ sources:
       - "Nikolaos Mavrotheris"
     id: "https://doi.org/10.5281/zenodo.22085830"
     type: paper
-    location: "Zenodo preprint (2026)"
+    location: "Zenodo (2026), DOI 10.5281/zenodo.22085830"
+    relationship: independently-proves
+    note: >-
+      Partial full text read: title page, abstract, introduction, and Theorem 1
+      (Giuga specialization) checked; full unimodular lattice proof unread.
+      Establishes the modulo-8 factor-count congruence m = v + 1 (mod 8) for
+      Giuga counterexamples; Giuga/UnconditionalAndDigits.lean
+      (giuga_card_mod_eight) proves this specialization independently via an
+      elementary mod-8 identity and quadratic reciprocity.
+  - title: "Dual-LP Certified Lower Bounds and Spectral Matrix Invariants for Giuga's Primality Conjecture"
+    authors:
+      - "Shubham Barmase"
+    id: "https://doi.org/10.5281/zenodo.24539270"
+    type: paper
+    location: "Zenodo (November 25, 2026), DOI 10.5281/zenodo.24539270"
     relationship: background
     note: >-
-      Title page, abstract, introduction, and Theorem 1 read (full unimodular
-      lattice proof unread [to check]). States the modulo-8 count congruence
-      m = v + 1 (mod 8) for odd Giuga numbers; Giuga/UnconditionalAndDigits.lean
-      proves this congruence independently by an elementary mod-8 identity and
-      quadratic reciprocity.
+      Read in full (8 pages; listed on Zenodo with an AI co-author). Contemporary overlapping edge-dual LP preprint
+      reporting k >= 8,138 prime factors, largest prime factor > 265,000, and
+      n > 10^40730 (40,731 digits; Theorem 1.1) via weak LP duality up to
+      321,000 (nu = 0 case) and 3 not dividing n at value one (Proposition 2.3),
+      verified in 50-digit interval arithmetic with five spine theorems in Lean
+      4 (v4.36.0). The present package adds the positive count multiplier
+      reaching 40,748 digits (10^40747 < n), exact relaxed minima and the
+      local 40,748-40,750 digit window, and pure-kernel Lean 4 verification of
+      the full five-leaf finite certificate.
+  - title: "Size and counting bounds for Giuga-Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski"
+    authors:
+      - "Floris Alderliefste"
+    id: "https://hexagonmath.org/abs/2612.00263v1"
+    type: other
+    location: "Hexagon preprint 2612.00263v1 (December 3, 2026)"
+    relationship: background
+    note: >-
+      Abstract and landing page checked; full PDF unread. Subsequent December
+      2026 AI-authored preprint citing our November 2026 bounds (8,138 prime
+      divisors, 40,748 digits) and imposing cofactor congruences via integer
+      flows and Euclidean division to report n > 10^43750 (43,751 digits) and
+      a prime factor > 475,000.
+  - title: "Size and counting bounds for Giuga's primality conjecture"
+    authors:
+      - "José María Grau"
+      - "Raúl Sánchez Galán"
+    id: "https://arxiv.org/abs/2612.08266"
+    type: paper
+    location: "arXiv:2612.08266v1 (December 4, 2026)"
+    relationship: background
+    note: >-
+      Main text pp. 1-12 and references read; supplement unread. Subsequent
+      December 2026 preprint citing our November 2026 draft and 40,750-digit
+      cofactor-at-5 witness, combining edge prices with auxiliary polynomial
+      divisibility tables encoding simultaneous cofactor congruences across
+      146,965 to prove n > 5 * 10^65319 (65,320 digits, Theorem 2) and a prime
+      divisor > 721,282 (Theorem 4), with Lean 4.19 certificates using
+      native_decide.
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.24539270"
+    relationship: independent
+    note: >-
+      Shubham Barmase's contemporary edge-dual LP preprint (Zenodo, November
+      25, 2026) reports five spine theorems verified in Lean 4 (v4.36.0)
+      covering k >= 8,138 prime factors, largest prime factor > 265,000, and
+      n > 10^40730. This package imports nothing from that development and
+      proves its own bounds (10^40747 < n, the exact relaxed minima 8,135 and
+      8,138, and the 40,748-40,750 digit window) in pure-kernel Lean 4; no
+      formal equivalence between the two Lean developments has been checked.
+  - id: "https://arxiv.org/abs/2612.08266"
+    relationship: independent
+    note: >-
+      Jose Maria Grau and Raul Sanchez Galan's December 2026 preprint
+      (arXiv:2612.08266v1) proves the stronger bounds n > 5 * 10^65319 and a
+      prime divisor > 721,282 with Lean 4.19 certificates that use
+      native_decide. This package imports nothing from that development and
+      proves its weaker bounds in Solution.lean and the audited Giuga library
+      outside Challenge.lean (which intentionally holds Palomar Comparator
+      sorry placeholders) with zero native_decide and standard axioms only;
+      the two Lean developments have not been compared formally.
 
 status:
   scope: >-
-    Unconditionally proved in pure-kernel Lean 4.35 + Mathlib with standard
-    axioms [propext, Quot.sound, Classical.choice] only (zero sorry, zero
-    native_decide, 31 compared theorems in Challenge.lean / Solution.lean; all
-    212 declarations of the companion manuscript snapshot are axiom-audited in
-    the downloadable verification archive at mathdiscoveries.org):
-    (1) unconditional headline bounds proving every Giuga counterexample n
-    has at least 8,138 distinct prime factors (giuga_8138_primes) and satisfies
-    n > 10^40747 (at least 40,748 decimal digits, giuga_gt_10_pow_40747),
-    eliminating all external certificate hypotheses via an internal five-leaf
-    adaptive case split below 17 verified by pure definitional reduction (rfl);
-    (2) exact normal-set minima (normal_odd_prime_card_ge_8135,
-    normal_odd_prime_min_eq_8135_unconditional, thm_normal_min_unconditional,
-    normal_odd_prime_prod_gt_10_pow_40732, exists_normal_odd_prime_set_8135:
-    8,135 primes, 40,733 digits attained by greedy witness G);
-    (3) seven-rule value-one local class minima (8,138 primes,
-    normal_odd_prime_mod4_prod_gt_10_pow_40747, exists_ceiling_witness_8138:
-    40,748--40,751 digits);
-    (4) Lemma W edge-dual bounds, Lemma C unconditional bounds (>= 91,476
-    primes and > 10^446177 for reciprocal sum > 2 via
-    lemma_C_91476_unconditional and lemma_C_prod_gt_10_pow_446177_unconditional),
-    unconditional 8,135th odd prime lower bound (>= 83,341), and all local
-    obstruction rules (including mod-8 count congruence m = v + 1 mod 8);
-    (5) the earlier Draft 5 unconditional baselines (575/578 primes, 1,804
-    digits) and conditional transfer theorems retained for backwards
-    compatibility. Covers all 7/7 main results, all 10/10 abstract claims, and
-    all 14/14 proved preprint claims in pure-kernel Lean 4 (100%); existence
-    of a Giuga counterexample remains open. sorry_count does not count the
-    sorry bodies of the statements in Challenge.lean, which Solution.lean proves.
+    All 28 compared theorem specifications in Challenge.lean (which
+    intentionally holds Palomar Comparator sorry placeholders) are proved in
+    Solution.lean and the audited Giuga library using Lean 4 (v4.35.0) +
+    Mathlib by kernel checking, with zero sorry, zero native_decide, and only
+    the axioms propext, Classical.choice, and Quot.sound; Solution.lean is
+    prepared for Palomar Comparator checking against Challenge.lean, which
+    runs in the Palomar submission pipeline after submission and is pending; Giuga/Verify.lean runs #print axioms
+    on 212 library declarations. No external certificates or numerical hypotheses remain:
+    the case split over normal prefixes is carried out by kernel-checked
+    certificate modules (Giuga/MaxLean*.lean). The 28 compared declarations
+    form the exported inventory (not 28 independent advances). The 3 core main
+    theorems of the companion paper (Theorems 2-4, following Conjecture 1) are
+    proved: every Giuga counterexample has at least 8,138 distinct prime
+    factors (giuga_8138_primes, Theorem 2) and satisfies 10^40747 < n
+    (giuga_gt_10_pow_40747, Theorem 3); and the exact minima of Theorem 4
+    (thm_normal_min_unconditional). The 25 supporting compared declarations
+    cover the count-only projection normal_odd_prime_min_eq_8135_unconditional,
+    standalone existence theorems for an 8,135-prime normal set and an
+    8,138-prime ceiling set (proved via concrete library sets), the smaller-certificate
+    counterexample bounds of 578 prime factors and 10^1803 < n, the normal-set
+    bounds (575 elements; 8,135 elements; product above 10^40732; product above
+    10^40747 when the size is 2 modulo 4), the 8,135th odd prime bound (at
+    least 83,341), the bound 10^36083 < n, the transfer corollaries
+    cor_giuga_8138_primes and cor_giuga_gt_10_pow_36083, the four local
+    congruence and exactness rules, and eight forms of Lemma W. Eleven compared
+    theorems assume a Giuga counterexample: ten are satisfiable exactly when
+    GiugaChallenge.GiugaConjecture fails and one (giuga_exactness_rule)
+    exactly when GiugaChallenge.GiugaValueOneConjecture fails; both
+    conjectures are open and neither is proved or refuted here.
+    Giuga/Sanity.lean proves each equivalence and gives explicit witnesses
+    for every other compared theorem with hypotheses. Proved in Lean, not
+    compared: lemma_C_general, lemma_C_91476, lemma_C_prod_gt_10_pow_446177,
+    cor_giuga_route_a_gt_10_pow_40747, lemma_C_91476_unconditional, and
+    lemma_C_prod_gt_10_pow_446177_unconditional, because their hypotheses are
+    not shown satisfiable in Lean (cor_giuga_route_a_gt_10_pow_40747 is also
+    superseded by giuga_gt_10_pow_40747).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -152,185 +246,200 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agent pipeline built and directed by Tyler B. Hughes"
-      tool_setup: >-
-        Autonomous builder, adversarial falsifier, and cross-family reviewer
-        agents formulated Lemma W and Lemma C, constructed the pure-kernel
-        five-leaf adaptive case split and radix-trie / bitmask certificates,
-        wrote the Lean 4 + Mathlib formalization, and audited axioms and
-        statements.
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
+      prompting_notes: "Goal-directed mathematical discovery and statement-first Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: >-
-    All proof discovery, Lean 4 + Mathlib formalization, exact-integer
-    certificates, and internal adversarial reviews were produced by AI systems built and directed by Tyler B. Hughes. No human mathematician has
-    yet refereed the proof.
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: ""
+  divergences: >-
+    The companion paper's three core main theorems (following Conjecture 1) are
+    compared directly: Theorem 2 (label thm:main-count) is giuga_8138_primes,
+    Theorem 3 (label thm:main-digits) is giuga_gt_10_pow_40747, and Theorem 4
+    (label thm:normal-min) is thm_normal_min_unconditional (legacy docstrings
+    in Giuga/MaxLean.lean and Giuga/MaxLeanWitness321169.lean retain
+    pre-Conjecture-1 numbers 1-3 for those same stable labels). Theorem 4's local-class
+    part uses an 8,138-prime witness
+    with product strictly between 10^40749 and 10^40750; the separately
+    compared exists_ceiling_witness_8138 (Theorem 6) states a different 8,138-prime set
+    with product strictly between 10^40750 and 10^40751 and lists the local
+    rules one by one (with non-strict <= 1 single-deletion inequality in its
+    compared signature). The transfer corollaries cor_giuga_8138_primes and
+    cor_giuga_gt_10_pow_36083 take the normal-set floor (at least 8,135
+    elements) as an explicit hypothesis; that floor is itself proved as
+    normal_odd_prime_card_ge_8135. Statements about Giuga counterexamples are
+    implications whose hypotheses hold only if Giuga's conjecture fails;
+    Giuga/Sanity.lean records these equivalences. Lemma C and the Route (a)
+    digit bound are proved in the library but not compared.
 
 review:
   status: agent-reviewed
   reviewers:
-    - "Internal adversarial falsifier and cross-family referee agents"
+    - "AI systems (automated statement-fidelity assessment)"
   notes: >-
-    All 14 proved claims passed blind cross-family statement-fidelity audits
-    (Anthropic against Google formalizer) and axiom verification across all 31
-    compared theorems in Palomar CI plus all 212 declarations in the companion
-    verification archive's VerifyDraft6 receipt. No human mathematician has yet
-    refereed the proof.
+    Mechanically checked via lake build, the Lean 4 (v4.35.0) kernel,
+    and Giuga/Verify.lean (#print axioms on 212 library declarations);
+    independent Palomar Comparator checking of Solution.lean against
+    Challenge.lean across the 28 compared theorems runs in the Palomar
+    submission pipeline after submission and is pending. An automated statement-fidelity assessment mapped the
+    28 formal Lean theorem statements against their informal mathematical
+    statements; the pinned Giuga/fidelity.json records the claim-mapping
+    ledger and hypothesis-satisfiability witness references (internal auditor session
+    entries and raw verdicts are omitted from the public export).
+    Giuga/Sanity.lean holds hypothesis-satisfiability witnesses, the equivalences between
+    the counterexample hypotheses and the failure of the two open
+    conjectures, and affirmative and negative tests for the nine shared
+    definitions other than those two conjectures, including planted-mutant
+    negative tests for seven of them. No human mathematician has yet refereed
+    the proof.
 
 alignment:
   namespace: "GiugaChallenge"
   statements:
-    - source: "Unconditional 575-prime normal-set lower bound (pure-kernel 2-leaf certificate)"
+    - source: "Every normal odd prime set with reciprocal sum greater than 1 has at least 575 elements"
       lean: "GiugaChallenge.unconditional_normal_set_575"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: every normal odd prime set with sum(1/p) > 1 has >= 575 elements."
-    - source: "Unconditional 578-prime Giuga counterexample lower bound"
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean."
+    - source: "Every Giuga counterexample has at least 578 distinct prime factors"
       lean: "GiugaChallenge.giuga_unconditional_578_primes"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: every Giuga counterexample has >= 578 distinct prime factors."
-    - source: "Unconditional 1,804-digit Giuga counterexample lower bound (n > 10^1803)"
+      note: "Assumes a Giuga counterexample; satisfiable exactly when GiugaConjecture fails (Giuga/Sanity.lean)."
+    - source: "Every Giuga counterexample n satisfies 10^1803 < n"
       lean: "GiugaChallenge.giuga_unconditional_gt_10_pow_1803"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: every Giuga counterexample satisfies 10^1803 < n."
-    - source: "Unconditional 8,135-prime normal-set ceiling witness (40,733 digits)"
+      note: "Assumes a Giuga counterexample; satisfiable exactly when GiugaConjecture fails (Giuga/Sanity.lean)."
+    - source: "Existence of an 8,135-element normal odd prime set with reciprocal sum greater than 1 and product strictly between 10^40732 and 10^40733"
       lean: "GiugaChallenge.exists_normal_odd_prime_set_8135"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: exhibits G with |G| = 8,135, sum(1/p) > 1, and 10^40732 < prod G < 10^40733."
-    - source: "Unconditional 8,138-prime 7-rule local ceiling witness (40,751 digits)"
+      note: "Existence statement only (proved via a concrete library set); no hypotheses."
+    - source: "Existence of an 8,138-element normal odd prime set without 3, with reciprocal sum greater than 1, every leave-one-out reciprocal sum at most 1, the modulo-4 reciprocity count condition, prime sum congruent to 1 plus the product modulo 8, and product strictly between 10^40750 and 10^40751"
       lean: "GiugaChallenge.exists_ceiling_witness_8138"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: exhibits W with |W| = 8,138 satisfying all 7 local rules and 10^40750 < prod W < 10^40751."
-    - source: "Lemma W, Form (E): edge-dual tail-count lower bound"
+      note: "Existence statement only (proved via a concrete library set); no hypotheses."
+    - source: "General edge-dual upper bound: for any independent subset A subseteq U with respect to E and nonnegative dual edge weights eta, the weight sum over A is at most edgeDualUB U E w eta"
+      lean: "GiugaChallenge.edge_dual_le_ub_of_independent"
+      module: "Challenge"
+      status: proved
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean."
+    - source: "Lemma W, Form (E): edge-dual count bound on the tail of a leaf"
       lean: "GiugaChallenge.lemma_w_edge_dual_count"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: edge-dual LP relaxation bounding tail prime count."
-    - source: "Lemma W, Form (E): edge-dual tail-product / log lower bound"
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean."
+    - source: "Lemma W, Form (E): edge-dual bound on the sum of logarithms of the tail"
       lean: "GiugaChallenge.lemma_w_edge_dual_prod"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: edge-dual LP relaxation bounding sum of log tail primes."
-    - source: "Complete Frontier Theorem for Lemma W Form (E) count certificates"
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean."
+    - source: "Lemma W, complete frontier cover: leaf count bounds over any finite cover F containing all normal odd prime sets below p_d combine via min_{S in F} (|S| + B S) into a bound for every normal odd prime set with reciprocal sum > 1"
       lean: "GiugaChallenge.lemma_w_frontier_count"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: aggregates leaf certificates over all normal prefixes below p_d."
-    - source: "Lemma W, Refinement 2 (strict log bound for mu > 0)"
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean. Every member S in F (including extra sets beyond normal odd prime prefixes) enters the minimum, so extra members can only lower the bound."
+    - source: "Lemma W, Refinement 1: scaled count bound with vertex weights Lambda/x - 1"
+      lean: "GiugaChallenge.lemma_w_refinement1"
+      module: "Challenge"
+      status: proved
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean."
+    - source: "Lemma W, Refinement 2 (non-strict form, mu >= 0): combined reciprocal and count log bound with totalized vertex weight w(x) = mu/x + nu - log x (x > 0), w(0) = nu"
+      lean: "GiugaChallenge.lemma_w_refinement2"
+      module: "Challenge"
+      status: proved
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean. U need only cover eligible tail primes below C; any auxiliary 0 in U adds a nonnegative term to edgeDualUB, lowering the certified bound."
+    - source: "Lemma W, Refinement 2 (strict form, mu > 0): combined reciprocal and count log bound with totalized vertex weight w(x) = mu/x + nu - log x (x > 0), w(0) = nu"
       lean: "GiugaChallenge.lemma_w_refinement2_strict"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: combined reciprocal and count-multiplier log lower bound."
-    - source: "Lemma W, Refinement 2 with Route (a) mod-4 linear lift"
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean. U need only cover eligible tail primes below C; any auxiliary 0 in U adds a nonnegative term to edgeDualUB, lowering the certified bound."
+    - source: "Lemma W, Refinement 2 with the modulo-4 lift of the tail count and totalized vertex weight w(x) = mu/x + nu - log x (x > 0), w(0) = nu"
       lean: "GiugaChallenge.lemma_w_refinement2_route_a"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: lifts tail count K to routeALiftK under |P| = 2 (mod 4)."
-    - source: "Lemma C (general form): threshold-1 bound lifts to threshold-2 bound N_1 + q"
-      lean: "GiugaChallenge.lemma_C_general"
-      module: "Challenge"
-      status: proved
-      note: "Unconditional in Lean 4: rules out high-value branches (v >= 2)."
-    - source: "Unconditional 8,135th odd prime lower bound (>= 83,341)"
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean. U need only cover eligible tail primes below C; any auxiliary 0 in U adds a nonnegative term to edgeDualUB, lowering the certified bound."
+    - source: "Every set of at least 8,135 odd primes contains a prime at least 83,341"
       lean: "GiugaChallenge.odd_prime_8135_ge_83341"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4 via 60-prime GMP bitmask sieve and SWAR popcount."
-    - source: "Quadratic-reciprocity local obstruction rule (k_3 mod 4 in {0, 1})"
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean."
+    - source: "Quadratic reciprocity rule: the number of prime factors congruent to 3 modulo 4 is 0 or 1 modulo 4"
       lean: "GiugaChallenge.giuga_reciprocity_rule"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: count of prime factors p = 3 (mod 4) is 0 or 1 mod 4."
-    - source: "Modulo-8 residue rule (sum p = v + n mod 8)"
+      note: "Assumes a Giuga counterexample; satisfiable exactly when GiugaConjecture fails (Giuga/Sanity.lean)."
+    - source: "Residue rule: the sum of the prime factors of a counterexample of value v is congruent to v + n modulo 8"
       lean: "GiugaChallenge.giuga_residue_mod_8"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4 for every Giuga counterexample of value v."
-    - source: "Exactness rule at value v = 1"
+      note: "Assumes a Giuga counterexample; satisfiable exactly when GiugaConjecture fails (Giuga/Sanity.lean)."
+    - source: "Exactness rule at value one: (sum of 1/q) - 1 < 1/p for every prime factor p"
       lean: "GiugaChallenge.giuga_exactness_rule"
       module: "Challenge"
       status: proved
-      note: "Unconditional in Lean 4: (sum 1/q) - 1 < 1/p for every prime divisor p of n."
-    - source: "Modulo-8 factor-count congruence (|P| = v + 1 mod 8)"
+      note: "Assumes a Giuga counterexample of value one; satisfiable exactly when GiugaValueOneConjecture fails (Giuga/Sanity.lean)."
+    - source: "Count rule: a counterexample of value v has v + 1 distinct prime factors modulo 8"
       lean: "GiugaChallenge.giuga_card_mod_eight"
       module: "Challenge"
       status: proved
-      note: "Unconditional elementary Lean 4 proof via mod-8 sum-product identity and quadratic reciprocity."
-    - source: "Instantiated Lemma C (>= 91,476 primes for sum(1/p) > 2, parameterized by hN1)"
-      lean: "GiugaChallenge.lemma_C_91476"
-      module: "Challenge"
-      status: proved
-      note: "Conditional transfer theorem taking hN1 (N_1 >= 8,135) explicitly."
-    - source: "8,138-prime counterexample lower bound (parameterized by hN1)"
+      note: "Assumes a Giuga counterexample; satisfiable exactly when GiugaConjecture fails (Giuga/Sanity.lean)."
+    - source: "Transfer corollary: the normal-set floor of 8,135 elements implies at least 8,138 prime factors for every counterexample"
       lean: "GiugaChallenge.cor_giuga_8138_primes"
       module: "Challenge"
       status: proved
-      note: "Conditional transfer theorem deriving >= 8,138 prime factors from hN1."
-    - source: "36,084-digit counterexample bound (n > 10^36083, parameterized by hN1 alone)"
+      note: "Takes the normal-set floor as an explicit hypothesis (proved as normal_odd_prime_card_ge_8135). Assumes a Giuga counterexample; satisfiable exactly when GiugaConjecture fails (Giuga/Sanity.lean)."
+    - source: "Transfer corollary: the normal-set floor of 8,135 elements implies 10^36083 < n for every counterexample"
       lean: "GiugaChallenge.cor_giuga_gt_10_pow_36083"
       module: "Challenge"
       status: proved
-      note: "Conditional transfer theorem deriving 10^36083 < n from hN1 without log certificates."
-    - source: "Lemma C product bound (10^446177 < prod P for sum(1/p) > 2, parameterized by hN1)"
-      lean: "GiugaChallenge.lemma_C_prod_gt_10_pow_446177"
-      module: "Challenge"
-      status: proved
-      note: "Conditional transfer theorem ruling out v >= 2 in digit bounds from hN1."
-    - source: "40,748-digit counterexample bound (n > 10^40747, parameterized by hN1 and Route (a) frontier)"
-      lean: "GiugaChallenge.cor_giuga_route_a_gt_10_pow_40747"
-      module: "Challenge"
-      status: proved
-      note: "Conditional transfer theorem deriving 10^40747 < n from hN1 and the depth-6 Route (a) certificate hypotheses."
-    - source: "normal_odd_prime_card_ge_8135"
+      note: "Takes the normal-set floor as an explicit hypothesis (proved as normal_odd_prime_card_ge_8135). Assumes a Giuga counterexample; satisfiable exactly when GiugaConjecture fails (Giuga/Sanity.lean)."
+    - source: "Every normal odd prime set with reciprocal sum greater than 1 has at least 8,135 elements"
       lean: "GiugaChallenge.normal_odd_prime_card_ge_8135"
-      module: "Solution"
+      module: "Challenge"
       status: proved
-    - source: "normal_odd_prime_prod_gt_10_pow_40732"
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean."
+    - source: "Every normal odd prime set with reciprocal sum greater than 1 has product greater than 10^40732"
       lean: "GiugaChallenge.normal_odd_prime_prod_gt_10_pow_40732"
-      module: "Solution"
+      module: "Challenge"
       status: proved
-    - source: "normal_odd_prime_mod4_prod_gt_10_pow_40747"
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean."
+    - source: "Every normal odd prime set with reciprocal sum greater than 1 and size 2 modulo 4 has product greater than 10^40747"
       lean: "GiugaChallenge.normal_odd_prime_mod4_prod_gt_10_pow_40747"
-      module: "Solution"
+      module: "Challenge"
       status: proved
-    - source: "giuga_8138_primes"
+      note: "Explicit data satisfying all hypotheses in Giuga/Sanity.lean."
+    - source: "Theorem 2 (label thm:main-count): every Giuga counterexample has at least 8,138 distinct prime factors"
       lean: "GiugaChallenge.giuga_8138_primes"
-      module: "Solution"
+      module: "Challenge"
       status: proved
-    - source: "lemma_C_91476_unconditional"
-      lean: "GiugaChallenge.lemma_C_91476_unconditional"
-      module: "Solution"
-      status: proved
-    - source: "giuga_gt_10_pow_36083_unconditional"
+      note: "Assumes a Giuga counterexample; satisfiable exactly when GiugaConjecture fails (Giuga/Sanity.lean)."
+    - source: "Every Giuga counterexample n satisfies 10^36083 < n"
       lean: "GiugaChallenge.giuga_gt_10_pow_36083_unconditional"
-      module: "Solution"
+      module: "Challenge"
       status: proved
-    - source: "lemma_C_prod_gt_10_pow_446177_unconditional"
-      lean: "GiugaChallenge.lemma_C_prod_gt_10_pow_446177_unconditional"
-      module: "Solution"
-      status: proved
-    - source: "giuga_gt_10_pow_40747"
+      note: "Assumes a Giuga counterexample; satisfiable exactly when GiugaConjecture fails (Giuga/Sanity.lean)."
+    - source: "Theorem 3 (label thm:main-digits): every Giuga counterexample n satisfies 10^40747 < n"
       lean: "GiugaChallenge.giuga_gt_10_pow_40747"
-      module: "Solution"
+      module: "Challenge"
       status: proved
-    - source: "normal_odd_prime_min_eq_8135_unconditional"
+      note: "Assumes a Giuga counterexample; satisfiable exactly when GiugaConjecture fails (Giuga/Sanity.lean)."
+    - source: "Theorem 4 (label thm:normal-min), count part: the minimum size of a normal odd prime set with reciprocal sum greater than 1 is exactly 8,135"
       lean: "GiugaChallenge.normal_odd_prime_min_eq_8135_unconditional"
-      module: "Solution"
+      module: "Challenge"
       status: proved
-    - source: "thm_normal_min_unconditional"
+      note: "Conjunction of a universal bound and an existence statement (proved via a concrete library set); no hypotheses."
+    - source: "Theorem 4 (label thm:normal-min): exact minima 8,135 (normal sets) and 8,138 (seven-rule local class excluding 3), with product bounds and attaining-set existence statements"
       lean: "GiugaChallenge.thm_normal_min_unconditional"
-      module: "Solution"
+      module: "Challenge"
       status: proved
+      note: "Conjunction of universal bounds and existence statements (proved via concrete library sets); no hypotheses."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

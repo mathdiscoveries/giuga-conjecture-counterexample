@@ -20,9 +20,23 @@ relaxations (`lemma-w-1.md` and `lemma-w-2.md`):
 - Edge-dual forms `(E)` (`lemma_w_edge_dual_count`, `lemma_w_edge_dual_prod`);
 - Complete frontier theorem (`lemma_w_frontier_count`);
 - Refinement 1 (`Λ / v - 1` count weights and exact scaling identity);
-- Refinement 2 (`μ / x + ν - ln x` size bound, both `≥` and strict `>` when `μ > 0`);
+- Refinement 2 (totalized vertex weight `w(x) = μ / x + ν - Real.log x` for `x > 0` with
+  Lean's extension `w(0) = ν`, since `μ / 0 = 0` and `Real.log 0 = 0`; `U` need only cover
+  eligible tail primes below `C` and any auxiliary `0 ∈ U` can only increase `edgeDualUB`,
+  lowering the certified size bound; both `≤` and strict `<` when `μ > 0`);
 - Unconditional hand case proving `|P| ≥ 9` for every normal odd prime set with `∑ 1/p > 1`
   (and hence `≥ 9` prime factors for every Giuga counterexample).
+
+**Standing leaf hypotheses.** `lemma_w_forest_count`, `lemma_w_forest_prod`,
+`lemma_w_edge_dual_count`, `lemma_w_edge_dual_prod`, `lemma_w_refinement1`,
+`lemma_w_refinement2` and `lemma_w_refinement2_strict` each bound the tail `T` of one leaf
+`(p_d, S)`, and each assumes all three of:
+- `hT`: `T` is a normal odd prime set (`IsNormalOddPrimeSet T`);
+- `hTail`: every `x ∈ T` is a tail prime of the leaf (`IsTailPrime S p_d x`);
+- `hneed`: the strict reciprocal-mass premise `need S < ∑ x ∈ T, 1 / x`.
+
+The premise `hneed` cannot be dropped: for `S = T = U = E = ∅` and `Λ = 1` it is false, and
+the Form (E) count inequality would read `1 < 0`.
 -/
 
 @[expose] public section
@@ -238,7 +252,8 @@ lemma sum_le_sum_inter_of_nonpos {T V : Finset ℕ} {w : ℕ → ℝ}
 /-! ### Lemma W — Forest Forms (F1) and (F2) -/
 
 /-- **Lemma W, Form (F1) (Forest Count Bound)**:
-For any spanning subgraph `(V, E_F)` of the conflict graph on tail primes up to `X`
+Under the standing leaf hypotheses (module docstring: `hT`, `hTail`, `hneed`), for any
+spanning subgraph `(V, E_F)` of the conflict graph on tail primes up to `X`
 (so every tail prime `x ≤ X` lies in `V` and every edge in `E_F` is a conflict edge in `V`),
 and any `lam ≥ 1 / X` (with `0 < X`),
 `(T.card : ℝ) > (need S - mwis V E_F (fun x => 1 / x - lam)) / lam`. -/
@@ -277,7 +292,8 @@ theorem lemma_w_forest_count {S T V : Finset ℕ} {E_F : Finset (ℕ × ℕ)}
   linarith
 
 /-- **Lemma W, Form (F2) (Forest Product / Log Bound)**:
-For any spanning subgraph `(V, E_F)` of the conflict graph on tail primes up to `X ≥ 1`
+Under the standing leaf hypotheses (module docstring: `hT`, `hTail`, `hneed`), for any
+spanning subgraph `(V, E_F)` of the conflict graph on tail primes up to `X ≥ 1`
 and any `0 < μ ≤ X * Real.log X`,
 `μ * need S - mwis V E_F (fun x => μ / x - Real.log x) < ∑ x ∈ T, Real.log x`. -/
 theorem lemma_w_forest_prod {S T V : Finset ℕ} {E_F : Finset (ℕ × ℕ)}
@@ -326,8 +342,9 @@ theorem lemma_w_forest_prod {S T V : Finset ℕ} {E_F : Finset (ℕ × ℕ)}
 /-! ### Lemma W — Edge-Dual Forms (E) -/
 
 /-- **Lemma W, Form (E) (Edge-Dual Count Bound)**:
-For any cutoff `Λ > 0`, vertex set `U` holding every tail prime strictly below `Λ`,
-conflict edge set `E` on `U`, and nonnegative dual weights `η ≥ 0`:
+Under the standing leaf hypotheses on `(p_d, S)` and `T` (module docstring: `hT`, `hTail` and
+the strict premise `hneed`), for any cutoff `Λ > 0`, vertex set `U` holding every tail prime
+strictly below `Λ`, conflict edge set `E` on `U`, and nonnegative dual weights `η ≥ 0`:
 `Λ * (need S - edgeDualUB U E (fun x => 1 / x - 1 / Λ) η) < (T.card : ℝ)`. -/
 theorem lemma_w_edge_dual_count {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
     {p_d : ℕ} {Λ : ℝ} {η : ℕ × ℕ → ℝ}
@@ -360,8 +377,9 @@ theorem lemma_w_edge_dual_count {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
   rwa [hcancel] at h5
 
 /-- **Lemma W, Form (E) (Edge-Dual Product / Log Bound)**:
-For `1 ≤ Λ`, `0 < μ ≤ Λ * Real.log Λ`, `U` holding every tail prime below `Λ`,
-conflict edges `E` on `U`, and `η ≥ 0`:
+Under the standing leaf hypotheses (module docstring: `hT`, `hTail`, `hneed`), for `1 ≤ Λ`,
+`0 < μ ≤ Λ * Real.log Λ`, `U` holding every tail prime below `Λ`, conflict edges `E` on `U`,
+and `η ≥ 0`:
 `μ * need S - edgeDualUB U E (fun x => μ / x - Real.log x) η < ∑ x ∈ T, Real.log x`. -/
 theorem lemma_w_edge_dual_prod {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
     {p_d : ℕ} {Λ μ : ℝ} {η : ℕ × ℕ → ℝ}
@@ -404,7 +422,8 @@ theorem lemma_w_edge_dual_prod {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
 /-! ### Complete Frontier Theorem -/
 
 /-- Every normal odd prime set `P` hits the unique leaf `S = P.filter (· < p_d)` in any
-complete frontier `F` below `p_d`. -/
+finite cover `F` containing every normal odd prime set below `p_d` (note `F` may also contain
+extra sets beyond normal odd prime prefixes). -/
 theorem exists_unique_leaf_in_frontier {p_d : ℕ} {F : Finset (Finset ℕ)}
     (hF : ∀ S : Finset ℕ, IsNormalOddPrimeSet S → (∀ s ∈ S, s < p_d) → S ∈ F)
     {P : Finset ℕ} (hP : IsNormalOddPrimeSet P) :
@@ -412,10 +431,12 @@ theorem exists_unique_leaf_in_frontier {p_d : ℕ} {F : Finset (Finset ℕ)}
   refine ⟨P.filter (· < p_d), ⟨?_, rfl⟩, fun _ h => h.2⟩
   exact hF _ (hP.subset (Finset.filter_subset _ _)) (fun s hs => (Finset.mem_filter.mp hs).2)
 
-/-- **Complete Frontier Theorem**: over a complete frontier `F` of normal odd prime sets
-below `p_d`, if each leaf `S ∈ F` carries a valid Lemma W Form (E) certificate certifying
+/-- **Complete Frontier Theorem**: over any finite cover `F` containing every normal odd prime
+set below `p_d`, if each member `S ∈ F` carries a valid Lemma W Form (E) certificate certifying
 `B S` tail primes (via `(B S : ℝ) - 1 ≤ Λ S * (need S - edgeDualUB ...)`), then every
-normal odd prime set `P` with `∑ 1/p > 1` satisfies `min_{S ∈ F} (|S| + B S) ≤ |P|`. -/
+normal odd prime set `P` with `∑ 1/p > 1` satisfies `min_{S ∈ F} (|S| + B S) ≤ |P|`. Every
+member `S ∈ F` (including any extra sets beyond normal odd prime prefixes) enters the minimum,
+so extra members can only lower the certified bound. -/
 theorem lemma_w_frontier_count {p_d : ℕ} {F : Finset (Finset ℕ)}
     (hF : ∀ S : Finset ℕ, IsNormalOddPrimeSet S → (∀ s ∈ S, s < p_d) → S ∈ F)
     (Λ : Finset ℕ → ℝ) (U : Finset ℕ → Finset ℕ) (E : Finset ℕ → Finset (ℕ × ℕ))
@@ -457,7 +478,9 @@ theorem lemma_w_frontier_count {p_d : ℕ} {F : Finset (Finset ℕ)}
 /-! ### Lemma W — Refinement 1 (`Λ / v - 1` weights and exact scaling) -/
 
 /-- **Lemma W, Refinement 1 (`lemma-w-2.md`)**:
-With scaled count weights `w_v = Λ / v - 1` on `U` (`Λ > 0`),
+Under the standing leaf hypotheses (module docstring: `hT`, `hTail`, `hneed`), for `Λ > 0`,
+`U` holding every tail prime below `Λ`, conflict edges `E` on `U`, and `η ≥ 0`, the scaled
+count weights `w_v = Λ / v - 1` on `U` give
 `(T.card : ℝ) > Λ * need S - edgeDualUB U E (fun x => Λ / x - 1) η`. -/
 theorem lemma_w_refinement1 {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
     {p_d : ℕ} {Λ : ℝ} {η : ℕ × ℕ → ℝ}
@@ -516,9 +539,14 @@ lemma refinement2_weight_nonpos {μ ν C x : ℝ} (hμ : 0 ≤ μ) (hC : 0 < C)
   linarith
 
 /-- **Lemma W, Refinement 2 (`lemma-w-2.md`, exact `≥` form)**:
-For `K ≤ T.card`, `0 ≤ μ`, `0 ≤ ν`, `C > 0`, `μ / C + ν - Real.log C ≤ 0`,
-`U` holding every tail prime below `C`, conflict edges `E` on `U`, and `η ≥ 0`:
-`μ * need S + ν * K - edgeDualUB U E (fun x => μ / x + ν - Real.log x) η ≤ ∑ x ∈ T, Real.log x`. -/
+Under the standing leaf hypotheses (module docstring: `hT`, `hTail`, `hneed`), for
+`K ≤ T.card`, `0 ≤ μ`, `0 ≤ ν`, `C > 0`, `μ / C + ν - Real.log C ≤ 0`,
+`U` covering every eligible tail prime below `C`, conflict edges `E` on `U`, and `η ≥ 0`:
+`μ * need S + ν * K - edgeDualUB U E (fun x => μ / x + ν - Real.log x) η ≤ ∑ x ∈ T, Real.log x`.
+Here the totalized vertex weight is `w(x) = μ / x + ν - Real.log x` for `x > 0` with Lean's
+totalized extension `w(0) = ν` (since `μ / (0 : ℝ) = 0` and `Real.log 0 = 0`); any auxiliary
+`0 ∈ U` adds a nonnegative contribution `max 0 (ν - ∑_{e ∋ 0} η e)` to `edgeDualUB`,
+weakening (lowering) the certified bound. -/
 theorem lemma_w_refinement2 {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
     {p_d K : ℕ} {μ ν C : ℝ} {η : ℕ × ℕ → ℝ}
     (hT : IsNormalOddPrimeSet T)
@@ -554,7 +582,10 @@ theorem lemma_w_refinement2 {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
   linarith
 
 /-- **Lemma W, Refinement 2 (`lemma-w-2.md`, strict `>` form when `μ > 0`)**:
-Under the same hypotheses as `lemma_w_refinement2` with `0 < μ`:
+Under the same hypotheses as `lemma_w_refinement2` (including the standing leaf hypotheses and
+the totalized vertex weight `w(x) = μ / x + ν - Real.log x` for `x > 0` with Lean's extension
+`w(0) = ν`, where any auxiliary `0 ∈ U` can only increase `edgeDualUB` and lower the bound)
+with `0 < μ`:
 `μ * need S + ν * K - edgeDualUB U E (fun x => μ / x + ν - Real.log x) η < ∑ x ∈ T, Real.log x`. -/
 theorem lemma_w_refinement2_strict {S T U : Finset ℕ} {E : Finset (ℕ × ℕ)}
     {p_d K : ℕ} {μ ν C : ℝ} {η : ℕ × ℕ → ℝ}

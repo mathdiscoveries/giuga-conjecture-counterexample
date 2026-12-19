@@ -6,7 +6,7 @@
     }
   ],
   "title": "How Many Prime Factors Could a Counterexample to Giuga's Conjecture Have?",
-  "description": "Unconditional pure-kernel Lean 4.35 + Mathlib formalization proving that every counterexample n to Giuga's conjecture has at least 8,138 distinct prime divisors and n > 10^40747 (>= 40,748 digits), together with exact normal-set minima (8,135 primes, 40,733 digits) and seven-rule value-one local class minima (8,138 primes, 40,748--40,750 digits attained by W_321169). Covers all 7/7 main results, all 10/10 abstract claims, and all 14/14 proved preprint claims (31 compared theorems in Challenge.lean / Solution.lean; 212 audited declarations in the companion verification archive, zero sorry, zero native_decide, standard axioms only). AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 (v4.35.0) + Mathlib formalization of lower bounds for counterexamples to Giuga's conjecture (1950), which asserts that no composite n >= 2 satisfies 1^(n-1) + 2^(n-1) + ... + (n-1)^(n-1) = -1 (mod n). All 28 compared declarations (3 core main theorems plus 25 supporting declarations, not 28 independent advances) are proved with zero sorry, zero native_decide, and only the axioms propext, Classical.choice, and Quot.sound; no external certificates are used. Every Giuga counterexample has at least 8,138 distinct prime factors and exceeds 10^40747 (at least 40,748 decimal digits). Every normal odd prime set with reciprocal sum greater than 1 has at least 8,135 elements and product greater than 10^40732; this minimum size is exactly 8,135, attained by a normal set (proved as an existence statement via a concrete library witness), and a seven-rule local class of normal odd prime sets excluding 3 has minimum size exactly 8,138, also attained existentially via a concrete library set. Further compared declarations include edge-dual relaxation bounds (Lemma W), local congruence and exactness rules, and transfer corollaries. Eleven compared theorems assume that a counterexample exists; whether one exists remains open, and neither Giuga's conjecture nor its value-one form is proved or refuted here. Six further theorems (Lemma C and related bounds) are proved in Lean but not compared, because their hypotheses are not shown satisfiable in Lean. The human author selected the problem, operated the workflow, and curated the release; AI systems carried out the discovery, formalization, and internal reviews (specific AI model names, versions, and prompt/session logs are unrecorded in this archive). No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -45,7 +45,17 @@
       "identifier": "https://doi.org/10.5281/zenodo.22085830",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24539270",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.08266",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed. Generated and checked by AI systems."
 }

@@ -1,0 +1,663 @@
+{
+  "schema_version": 2,
+  "discipline": "control-opt",
+  "target": "Giuga",
+  "sources_sha256": "816a82dc17f66d43a96c62a7c1c3f1fbd2e8096c95eb44d7ae9372409cdee9e6",
+  "open_problems": [
+    {
+      "lean_def": "GiugaChallenge.GiugaConjecture",
+      "source_quote": "`GiugaConjecture` is the proposition that no natural number n satisfies `IsGiugaCounterexample n`.",
+      "lean_statement_sha256": "44fb9ef467ac623d174832d13bf1058475d0fe8f2f4a332a0aa33214574722d1",
+      "open_citation": "D. Borwein, J. M. Borwein, P. B. Borwein and R. Girgensohn, “Giuga’s Conjecture on Primality,” American Mathematical Monthly 103 (1996), 40–50, https://doi.org/10.1080/00029890.1996.12004697. J. M. Borwein, C. Maitland and M. Skerritt, “Computation of an improved lower bound to Giuga’s primality conjecture,” Integers 13 (2013), A67, §1.1, Theorems 3–4, https://doi.org/10.5281/zenodo.10408952."
+    },
+    {
+      "lean_def": "GiugaChallenge.GiugaValueOneConjecture",
+      "source_quote": "`GiugaValueOneConjecture` is the proposition that no counterexample n has value 1, that is, the sum of n/p over the primes p dividing n is never n + 1.",
+      "lean_statement_sha256": "c8b9703b74fb84059bd7d8ec60d741c83e096b065140e1a81c37d6fd2c46bd51",
+      "open_citation": "J. M. Borwein, C. Maitland and M. Skerritt, “Computation of an improved lower bound to Giuga’s primality conjecture,” Integers 13 (2013), A67, §1.1, Theorems 3–4, https://doi.org/10.5281/zenodo.10408952. B. C. Kellner, “The Equivalence of Giuga’s and Agoh’s Conjectures,” Definition 3.4, Theorem 3.5 and the end of §3, https://arxiv.org/abs/math/0409259. The references identify the unresolved general problem and the reciprocal equation. The ledger identifies the restricted case as open. I did not verify a published sentence explicitly identifying the exact value-one Carmichael/Giuga intersection as open. Openness of the general problem alone does not establish openness of a subcase."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "thm_main_count",
+      "informal_statement": "Every counterexample n to Giuga's conjecture has at least 8,138 distinct prime factors.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "GiugaChallenge.giuga_8138_primes",
+      "lean_statement_sha256": "71b5b0d4284bdd0bbe91039669cbecd2b80fb674f41d58df79d0d4d92d31b4c3",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "GiugaSanity.cond_giuga_8138_primes",
+      "open_problem": "GiugaChallenge.GiugaConjecture"
+    },
+    {
+      "claim_id": "thm_main_digits",
+      "informal_statement": "Every counterexample n to Giuga's conjecture satisfies 10^40747 < n, so n has at least 40,748 decimal digits.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "GiugaChallenge.giuga_gt_10_pow_40747",
+      "lean_statement_sha256": "2405f49afd25e0d00c8728bda28971cf8e834639ff4d3edc99c8cfaac7497aae",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "GiugaSanity.cond_giuga_gt_10_pow_40747",
+      "open_problem": "GiugaChallenge.GiugaConjecture"
+    },
+    {
+      "claim_id": "thm_normal_min",
+      "informal_statement": "(a) Every normal odd prime set P with reciprocal sum greater than 1 has at least 8,135 elements and product greater than 10^40732, and some normal odd prime set G with reciprocal sum greater than 1 has exactly 8,135 elements and product strictly between 10^40732 and 10^40733. (b) Every set P in the seven-rule local class has at least 8,138 elements and product greater than 10^40747, and some set W in that class has exactly 8,138 elements, product strictly between 10^40749 and 10^40750, and the floor of (product / 5) is congruent to 2 modulo 5.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "GiugaChallenge.thm_normal_min_unconditional",
+      "lean_statement_sha256": "ff7500eeb8c09618026478124e9abf412fec12e7fdb8b881575c96bdf380ce5d",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "thm_normal_min_count",
+      "informal_statement": "Every normal odd prime set with reciprocal sum greater than 1 has at least 8,135 elements, and some normal odd prime set with reciprocal sum greater than 1 has exactly 8,135 elements.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.normal_odd_prime_min_eq_8135_unconditional",
+      "lean_statement_sha256": "7f825dea388c1d8b2726ad8e4177073205e3ee223636a7dfa65e3ab9b036e58c",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "thm_witness_8135",
+      "informal_statement": "There is a normal odd prime set G with exactly 8,135 elements whose reciprocal sum exceeds 1 (both as a rational number and as a real number) and whose product lies strictly between 10^40732 and 10^40733.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.exists_normal_odd_prime_set_8135",
+      "lean_statement_sha256": "7ba9a74caad69ef0e458c1eb7fd2678f85358037940c5e5688fac27ff33fc057",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "thm_witness_8138",
+      "informal_statement": "There is a normal odd prime set W with exactly 8,138 elements such that 3 is not in W; the reciprocal sum of W exceeds 1; for every p in W the reciprocal sum of W with p removed is at most 1; the number of elements of W congruent to 3 modulo 4 is congruent to 0 or 1 modulo 4; the sum of the elements of W is congruent to 1 plus their product modulo 8; and the product of W lies strictly between 10^40750 and 10^40751.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.exists_ceiling_witness_8138",
+      "lean_statement_sha256": "8996301facc566dfef726d1b5dafe4bcb895da629da81ef64c919d12b8e29cba",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "thm_uncond_578",
+      "informal_statement": "Every counterexample n to Giuga's conjecture has at least 578 distinct prime factors.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.giuga_unconditional_578_primes",
+      "lean_statement_sha256": "aff0af22c64fe0d0c88eb9bd18ed21984656dd379a1882f46a538f376d7f020b",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "GiugaSanity.cond_giuga_unconditional_578_primes",
+      "open_problem": "GiugaChallenge.GiugaConjecture"
+    },
+    {
+      "claim_id": "cor_uncond_1803",
+      "informal_statement": "Every counterexample n to Giuga's conjecture satisfies 10^1803 < n.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.giuga_unconditional_gt_10_pow_1803",
+      "lean_statement_sha256": "4f881e21acbd9c3412861c6533d481b15e5dcffbd6e11faf7e2497121e4bb75d",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "GiugaSanity.cond_giuga_unconditional_gt_10_pow_1803",
+      "open_problem": "GiugaChallenge.GiugaConjecture"
+    },
+    {
+      "claim_id": "normal_575",
+      "informal_statement": "Every normal odd prime set P with reciprocal sum greater than 1 has at least 575 elements.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.unconditional_normal_set_575",
+      "lean_statement_sha256": "7b308c92c59e7c0c301451b6b48600beb0f21da53923634e246a8a9b79218d8f",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.unconditional_normal_set_575_nonvacuous"
+    },
+    {
+      "claim_id": "normal_card",
+      "informal_statement": "Every normal odd prime set P with reciprocal sum greater than 1 has at least 8,135 elements.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.normal_odd_prime_card_ge_8135",
+      "lean_statement_sha256": "e1c6dbaa04d2912730dbc26870deb05ff655dd354c6bbb8e207f62ede36b1dd1",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.normal_odd_prime_card_ge_8135_nonvacuous"
+    },
+    {
+      "claim_id": "normal_prod",
+      "informal_statement": "Every normal odd prime set P with reciprocal sum greater than 1 has product greater than 10^40732.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.normal_odd_prime_prod_gt_10_pow_40732",
+      "lean_statement_sha256": "5386538481386e26e67566c384d4c0ebfa7230a8d38a2024fdb325f80b47d149",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.normal_odd_prime_prod_gt_10_pow_40732_nonvacuous"
+    },
+    {
+      "claim_id": "normal_mod4_prod",
+      "informal_statement": "Every normal odd prime set P with reciprocal sum greater than 1 whose size is congruent to 2 modulo 4 has product greater than 10^40747.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.normal_odd_prime_mod4_prod_gt_10_pow_40747",
+      "lean_statement_sha256": "d9491201482d0a7d12e5fe3520248cdc0661dee219a5dd28bfd2325d9b09096e",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.normal_odd_prime_mod4_prod_gt_10_pow_40747_nonvacuous"
+    },
+    {
+      "claim_id": "odd_prime_count",
+      "informal_statement": "Every finite set Q of odd primes with at least 8,135 elements contains a prime p ≥ 83,341.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.odd_prime_8135_ge_83341",
+      "lean_statement_sha256": "f40b62a99c9d8a0b64e10286809ce48a401d28be8b1341480a9911c0c9d21a44",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.odd_prime_8135_ge_83341_nonvacuous"
+    },
+    {
+      "claim_id": "uncond_36083",
+      "informal_statement": "Every counterexample n to Giuga's conjecture satisfies 10^36083 < n.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.giuga_gt_10_pow_36083_unconditional",
+      "lean_statement_sha256": "9df156f931baf5b1bb7de4ac6c0bf4ceb08191b5c8e247ffa1d3f4efe5a4bec3",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "GiugaSanity.cond_giuga_gt_10_pow_36083_unconditional",
+      "open_problem": "GiugaChallenge.GiugaConjecture"
+    },
+    {
+      "claim_id": "cor_8138",
+      "informal_statement": "Assume every normal odd prime set with reciprocal sum greater than 1 has at least 8,135 elements. Then every counterexample n to Giuga's conjecture has at least 8,138 distinct prime factors.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.cor_giuga_8138_primes",
+      "lean_statement_sha256": "34688c43921a1c740fefbec5eeb3c00fa2c80e8a7575df9dcd7c48d0cbb511d4",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "GiugaSanity.cond_cor_giuga_8138_primes",
+      "open_problem": "GiugaChallenge.GiugaConjecture"
+    },
+    {
+      "claim_id": "cor_36083",
+      "informal_statement": "Assume every normal odd prime set with reciprocal sum greater than 1 has at least 8,135 elements. Then every counterexample n to Giuga's conjecture satisfies 10^36083 < n.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.cor_giuga_gt_10_pow_36083",
+      "lean_statement_sha256": "a751db56a1ab17b057e5ad3262a25a2a17c53c5101b19c501fd2f4030edeec61",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "GiugaSanity.cond_cor_giuga_gt_10_pow_36083",
+      "open_problem": "GiugaChallenge.GiugaConjecture"
+    },
+    {
+      "claim_id": "rule_reciprocity",
+      "informal_statement": "For every counterexample n to Giuga's conjecture, the number of primes p dividing n with p ≡ 3 (mod 4) is congruent to 0 or 1 modulo 4.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.giuga_reciprocity_rule",
+      "lean_statement_sha256": "a1ccdd3891b6afb81238a94b4eee618900bd9adcaef2aaefd07de644dd5db554",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "GiugaSanity.cond_giuga_reciprocity_rule",
+      "open_problem": "GiugaChallenge.GiugaConjecture"
+    },
+    {
+      "claim_id": "rule_residue_mod_8",
+      "informal_statement": "If n is a counterexample to Giuga's conjecture of value v, then the sum of the primes dividing n is congruent to v + n modulo 8.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.giuga_residue_mod_8",
+      "lean_statement_sha256": "2ce94aaef85ca31422f82a205413eb754d8e86a1889a57f4ed62a983ef6f7ab4",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "GiugaSanity.cond_giuga_residue_mod_8",
+      "open_problem": "GiugaChallenge.GiugaConjecture"
+    },
+    {
+      "claim_id": "rule_exactness",
+      "informal_statement": "If n is a counterexample to Giuga's conjecture of value 1 and p is a prime dividing n, then (∑ 1/q) - 1 < 1/p, where the real sum runs over the primes q dividing n.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.giuga_exactness_rule",
+      "lean_statement_sha256": "9a916b03408c1cbd1c27d15c31e3027627ba25e71b5e07aa596039e03fe9ba16",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "GiugaSanity.cond_giuga_exactness_rule",
+      "open_problem": "GiugaChallenge.GiugaValueOneConjecture"
+    },
+    {
+      "claim_id": "rule_card_mod_8",
+      "informal_statement": "If n is a counterexample to Giuga's conjecture of value v, then the number of distinct prime factors of n is congruent to v + 1 modulo 8.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.giuga_card_mod_eight",
+      "lean_statement_sha256": "bfb4ff2ed940956141d3186a1dfef9cc7a3d55dd2925d588469fd6f880128bd9",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "GiugaSanity.cond_giuga_card_mod_eight",
+      "open_problem": "GiugaChallenge.GiugaConjecture"
+    },
+    {
+      "claim_id": "lem_edgebound",
+      "informal_statement": "Let U and A be finite sets of natural numbers with A ⊆ U, let E be a finite set of edges (pairs in ℕ × ℕ) such that A is independent with respect to E (no edge in E has both endpoints in A), let w : ℕ → ℝ be arbitrary vertex weights, and let η : ℕ × ℕ → ℝ satisfy η(e) ≥ 0 for every e ∈ E. Then ∑_{x ∈ A} w(x) ≤ `edgeDualUB U E w η`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.edge_dual_le_ub_of_independent",
+      "lean_statement_sha256": "e2f30b14f6d82f7b7f68182e3fab21bc659cd7d2a08307531c129392e5295d9a",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.edge_dual_le_ub_of_independent_nonvacuous"
+    },
+    {
+      "claim_id": "lemma_w_count",
+      "informal_statement": "Under the leaf hypotheses with cutoff Λ > 0, Λ · (`need S` - `edgeDualUB U E w η`) < |T|, where w(x) = 1/x - 1/Λ.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.lemma_w_edge_dual_count",
+      "lean_statement_sha256": "8420d57e42300751dafa683d22704874545e0f7ce432b5ef97706ee95cff3b80",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.lemma_w_edge_dual_count_nonvacuous"
+    },
+    {
+      "claim_id": "lemma_w_prod",
+      "informal_statement": "Under the leaf hypotheses with cutoff Λ ≥ 1 and a real number μ with 0 < μ ≤ Λ · log Λ, μ · `need S` - `edgeDualUB U E w η` < ∑_{x ∈ T} log x, where w(x) = μ/x - log x.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.lemma_w_edge_dual_prod",
+      "lean_statement_sha256": "a28fb3703fb5a310600fdd64c1d3a73ba0d39922a69c0c624ce6ff0c3c69e430",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.lemma_w_edge_dual_prod_nonvacuous"
+    },
+    {
+      "claim_id": "lemma_w_frontier",
+      "informal_statement": "Let F be a finite family of finite sets that contains every normal odd prime set S all of whose elements are below p_d. For each S in F let Λ(S) > 0, let U(S), E(S) and η(S) satisfy the leaf hypotheses for the leaf (p_d, S) with cutoff Λ(S), and let B(S) be a natural number with B(S) - 1 ≤ Λ(S) · (`need S` - `edgeDualUB` (U(S), E(S), w_S, η(S))), where w_S(x) = 1/x - 1/Λ(S). Then every normal odd prime set P with reciprocal sum greater than 1 has at least min over S in F of (|S| + B(S)) elements.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.lemma_w_frontier_count",
+      "lean_statement_sha256": "c149138491f89297e3b016efeecf9291cf55a7559903c7611fc82c5a96692892",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.lemma_w_frontier_count_nonvacuous"
+    },
+    {
+      "claim_id": "prop_refinement1",
+      "informal_statement": "Under the leaf hypotheses with cutoff Λ > 0, Λ · `need S` - `edgeDualUB U E w η` < |T|, where w(x) = Λ/x - 1.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.lemma_w_refinement1",
+      "lean_statement_sha256": "06814450243c32964dd1eb91ae9068b59fe30d02ab0c6cc076ec685b85b0b40b",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.lemma_w_refinement1_nonvacuous"
+    },
+    {
+      "claim_id": "prop_refinement2",
+      "informal_statement": "Under the leaf hypotheses with cutoff C > 0, let K ≤ |T|, μ ≥ 0, ν ≥ 0, and μ/C + ν - log C ≤ 0. Then μ · `need S` + ν · K - `edgeDualUB U E w η` ≤ ∑_{x ∈ T} log x, where w(x) = μ/x + ν - log x.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.lemma_w_refinement2",
+      "lean_statement_sha256": "585f062c806160f0be03c9e08a1aef5d787a3f7a03f4281be41df126db6051b8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.lemma_w_refinement2_nonvacuous"
+    },
+    {
+      "claim_id": "lemma_w_refinement2",
+      "informal_statement": "Under the leaf hypotheses with cutoff C > 0, let K ≤ |T|, μ > 0, ν ≥ 0, and μ/C + ν - log C ≤ 0. Then μ · `need S` + ν · K - `edgeDualUB U E w η` < ∑_{x ∈ T} log x, where w(x) = μ/x + ν - log x.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.lemma_w_refinement2_strict",
+      "lean_statement_sha256": "16e5724fdfe4533afbe6520d17d3b1d2f26d9b1f556051ce18da705f75afab66",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.lemma_w_refinement2_strict_nonvacuous"
+    },
+    {
+      "claim_id": "lemma_w_route_a",
+      "informal_statement": "Let P be a normal odd prime set with reciprocal sum greater than 1 and size congruent to 2 modulo 4. Let S be the set of elements of P below p_d, let K be at most the number of elements of P that are at least p_d, and let K' = `routeALiftK` |S| K. Let μ ≥ 0, ν ≥ 0, C > 0 with μ/C + ν - log C ≤ 0, let U contain every tail prime x of (p_d, S) with x < C, and let E and η be as in the leaf hypotheses. Then ∑_{s ∈ S} log s + μ · `need S` + ν · K' - `edgeDualUB U E w η` ≤ log of the product of P, where w(x) = μ/x + ν - log x.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "GiugaChallenge.lemma_w_refinement2_route_a",
+      "lean_statement_sha256": "e4f689c5cafe3fee98f456f0a130b9dbec56604c50bda89e2d1048989c0c268f",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GiugaSanity.lemma_w_refinement2_route_a_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "GiugaChallenge.GiugaValueOneConjecture",
+      "kind": "division_operator",
+      "justification": "For n ≥ 2 each p in primeFactors is positive and divides n. Thus n = p·a gives n / p = a in ℕ, so excluding sum n/p = n+1 excludes precisely value one."
+    },
+    {
+      "declaration": "GiugaChallenge.IsConflictEdge",
+      "kind": "nat_truncating_sub",
+      "justification": "q < r in ℕ implies r ≥ 1. Thus r−1 is exact even for r = 1, where q = 0 and 0 divides 0. At r = 0 the order condition fails."
+    },
+    {
+      "declaration": "GiugaChallenge.IsGiugaCounterexample",
+      "kind": "nat_truncating_sub",
+      "justification": "The conjunct 2 ≤ n makes both occurrences of n−1 exact. The exponent is positive and the residue n−1 represents −1 modulo the positive n."
+    },
+    {
+      "declaration": "GiugaChallenge.IsNormalOddPrimeSet",
+      "kind": "nat_truncating_sub",
+      "justification": "For every tested pair, r belongs to P and is an odd prime, so r ≥ 3. The forbidden divisor test uses the ordinary predecessor r−1 ≥ 2."
+    },
+    {
+      "declaration": "GiugaChallenge.IsSevenRuleLocalSet",
+      "kind": "division_operator",
+      "justification": "Both P and each P.erase p consist of odd primes. Their denominators are at least 3 and the reciprocals are real, so the strict inequalities compare ordinary sums with 1."
+    },
+    {
+      "declaration": "GiugaChallenge.IsSevenRuleLocalSet",
+      "kind": "modulo_operator",
+      "justification": "For each prime, remainder 3 modulo 4 selects exactly that residue class. Taking the filtered cardinality modulo 4 then tests the disjunction 0 or 1. The separate cardinality and sum congruences have modulus 8."
+    },
+    {
+      "declaration": "GiugaChallenge.IsTailPrime",
+      "kind": "nat_truncating_sub",
+      "justification": "The prime and odd conjuncts imply x ≥ 3, even at threshold zero. Hence every prefix test uses x−1 ≥ 2. A zero in S cannot divide this positive integer."
+    },
+    {
+      "declaration": "GiugaChallenge.cor_giuga_8138_primes",
+      "kind": "division_operator",
+      "justification": "In the universal floor assumption each admissible P is normal, hence p ≥ 3 for p in P. The real reciprocal sum tests the precise premise of the 8,135 bound used for the count transfer."
+    },
+    {
+      "declaration": "GiugaChallenge.cor_giuga_gt_10_pow_36083",
+      "kind": "division_operator",
+      "justification": "Only the normal-set premise divides. Each p is an odd prime cast to a positive real, so the strict mass threshold uses field division. The size bound compares natural numbers directly."
+    },
+    {
+      "declaration": "GiugaChallenge.exists_ceiling_witness_8138",
+      "kind": "division_operator",
+      "justification": "All denominators in W and W.erase p are positive primes cast to ℝ. For the nonempty erased set with product D, multiplying a putative equality ∑ 1/q = 1 by D gives sum D/q = D, impossible modulo any member q since only D/q survives."
+    },
+    {
+      "declaration": "GiugaChallenge.exists_ceiling_witness_8138",
+      "kind": "modulo_operator",
+      "justification": "Filtering by p % 4 = 3 precedes counting. The second remainder tests that count against 0 or 1 modulo 4. The full size 8,138 already has residue 2 modulo 8, independently of the prime-sum congruence."
+    },
+    {
+      "declaration": "GiugaChallenge.exists_normal_odd_prime_set_8135",
+      "kind": "division_operator",
+      "justification": "Each prime denominator is nonzero in both ℚ and ℝ. The order-preserving embedding ℚ → ℝ commutes with finite sums and inversion, so the two strict inequalities express the same property of G."
+    },
+    {
+      "declaration": "GiugaChallenge.giuga_card_mod_eight",
+      "kind": "division_operator",
+      "justification": "Every summand in the value equation divides n by a prime divisor p ≥ 2. The quotient is integral without loss, so v in the residue v+1 is the stated natural value."
+    },
+    {
+      "declaration": "GiugaChallenge.giuga_exactness_rule",
+      "kind": "division_operator",
+      "justification": "The value-one premise uses exact natural quotients since each q divides n. The sum and right side of the inequality use real reciprocals of positive prime factors, including the selected p."
+    },
+    {
+      "declaration": "GiugaChallenge.giuga_exactness_rule",
+      "kind": "nat_truncating_sub",
+      "justification": "The reciprocal sum has type ℝ before subtracting 1. In fact its excess equals 1/n by dividing the value-one equation by n > 0. The only predecessor in the counterexample predicate is exact since n ≥ 2."
+    },
+    {
+      "declaration": "GiugaChallenge.giuga_reciprocity_rule",
+      "kind": "modulo_operator",
+      "justification": "The inner remainder selects prime divisors congruent to 3 modulo 4 without multiplicity. The outer remainder of their count is tested against 0 or 1. Both moduli are the positive integer 4."
+    },
+    {
+      "declaration": "GiugaChallenge.giuga_residue_mod_8",
+      "kind": "division_operator",
+      "justification": "For each p in primeFactors, p > 0 and p divides n. Thus the natural cofactor in sum n/p = v·n+1 is exact, preserving the v used in v+n modulo 8."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_edge_dual_count",
+      "kind": "division_operator",
+      "justification": "Λ > 0 and every x in T is prime, so both reciprocal terms on the tail are ordinary real divisions. At an optional vertex 0 the ledger gives weight −1/Λ, whose nonnegative residual is zero since η ≥ 0. A zero prefix term contributes zero."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_edge_dual_count",
+      "kind": "nat_truncating_sub",
+      "justification": "The weight 1/x − 1/Λ and need S minus the dual bound are real differences, even if negative. Tail predecessors use x ≥ 3, and every conflict has second endpoint r ≥ 1."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_edge_dual_prod",
+      "kind": "division_operator",
+      "justification": "The real quotient μ/x has x ≥ 3 on T. At an extra vertex 0 it is zero by convention, as is 1/0 in any unrestricted prefix. Since Λ ≥ 1, division by Λ in the cutoff comparison is valid."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_edge_dual_prod",
+      "kind": "junk_value_api",
+      "justification": "Λ ≥ 1 and x ≥ 3 on T ensure ordinary logarithms. For x ≥ Λ, μ/x ≤ μ/Λ ≤ log Λ ≤ log x. At 0 in U the specified log 0 and μ/0 are both zero, giving zero residual."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_edge_dual_prod",
+      "kind": "nat_truncating_sub",
+      "justification": "Both μ/x − log x and μ·need S minus the dual objective are differences in ℝ. In the divisibility tests x ≥ 3 for a tail prime and q < r implies r ≥ 1 for any conflict."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_frontier_count",
+      "kind": "division_operator",
+      "justification": "Each Λ(S) is positive on F. P has only positive prime denominators. Extra sets S and vertices in U(S) may contain 0, with zero reciprocal by definition. At vertex zero the weight −1/Λ(S) gives no positive residual."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_frontier_count",
+      "kind": "nat_truncating_sub",
+      "justification": "The cast (B S : ℝ) occurs before subtraction, so B(S) = 0 gives −1. The weight and dual gap are real too. Ordered conflicts have r ≥ 1 and prime predecessors are positive. The empty prefix certifies nonemptiness without testing any pair."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_refinement1",
+      "kind": "division_operator",
+      "justification": "Each x in T is positive and Λ/x is real. At an extra vertex 0 the declared quotient is zero, so the weight is −1 and the clamped residual vanishes. Zero in S contributes zero to its mass."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_refinement1",
+      "kind": "nat_truncating_sub",
+      "justification": "Λ/x − 1 can be negative for x > Λ and is computed in ℝ, as is the difference from the dual bound. Natural predecessors are exact by tail primality and the strict ordering of conflict endpoints."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_refinement2",
+      "kind": "division_operator",
+      "justification": "C > 0 makes μ/C defined even at μ = 0. On T each x ≥ 3. A zero in S contributes zero, and μ/0 = 0 at any extra vertex, yielding weight ν under the stated logarithm convention."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_refinement2",
+      "kind": "junk_value_api",
+      "justification": "C and all tail primes are positive. For x ≥ C, μ ≥ 0 gives μ/x + ν − log x ≤ μ/C + ν − log C ≤ 0. At vertex 0, log 0 = 0 gives a possibly positive residual max(0,ν−incidence), already included in the bound."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_refinement2",
+      "kind": "nat_truncating_sub",
+      "justification": "The cutoff test, vertex weights and final difference all subtract in ℝ. K is cast before multiplication by ν. In the natural tests, tail primes exceed 1 and q < r forces r ≥ 1."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_refinement2_route_a",
+      "kind": "division_operator",
+      "justification": "The prefix is filtered from a normal odd prime set, so all reciprocals in P and S have positive denominators. C > 0 permits μ/C. At an optional zero vertex the real quotient μ/0 is zero as specified."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_refinement2_route_a",
+      "kind": "junk_value_api",
+      "justification": "Every prefix factor and the full real product are positive, so log of the product is the sum of ordinary logs. C > 0 ensures an ordinary cutoff log. At 0 in U the specified log 0 gives weight ν, whose residual is clamped below by zero."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_refinement2_route_a",
+      "kind": "nat_truncating_sub",
+      "justification": "The lift subtracts a residue at most 3 from 6. Cutoff, weight and final bound use real subtraction. Tail and conflict predecessors are exact by primality and increasing endpoint order respectively."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_refinement2_strict",
+      "kind": "division_operator",
+      "justification": "C > 0 and x ≥ 3 on T keep the cutoff and tail quotients ordinary. Zero in S has zero reciprocal and at 0 in U the specified μ/0 vanishes. Strictness comes from multiplying the mass gap by μ > 0."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_refinement2_strict",
+      "kind": "junk_value_api",
+      "justification": "Only positive C and positive primes occur in the cutoff and tail logs. At an optional vertex zero, log 0 = 0 gives weight ν. Its nonnegative residual enters the upper bound and cannot reverse the strict mass comparison."
+    },
+    {
+      "declaration": "GiugaChallenge.lemma_w_refinement2_strict",
+      "kind": "nat_truncating_sub",
+      "justification": "Subtracting log C, log x or the dual bound takes place in ℝ and preserves negative values. The natural predecessors concern primes ≥ 3 or a larger endpoint r ≥ 1."
+    },
+    {
+      "declaration": "GiugaChallenge.need",
+      "kind": "division_operator",
+      "justification": "On a finite set of naturals the sum uses real reciprocals. A zero contributes exactly zero by the stated convention, hence need S equals need (S without 0) and may be negative."
+    },
+    {
+      "declaration": "GiugaChallenge.normal_odd_prime_card_ge_8135",
+      "kind": "division_operator",
+      "justification": "Normality gives p ≥ 3 throughout P. Casting before real division makes 1/p positive, retaining the strict mass condition for the 8,135 count."
+    },
+    {
+      "declaration": "GiugaChallenge.normal_odd_prime_min_eq_8135_unconditional",
+      "kind": "division_operator",
+      "justification": "Both the universal P and existential G satisfy normality. Their real reciprocal sums therefore have positive prime denominators and use the same strict threshold on both sides of the minimum claim."
+    },
+    {
+      "declaration": "GiugaChallenge.normal_odd_prime_mod4_prod_gt_10_pow_40747",
+      "kind": "division_operator",
+      "justification": "The mass premise uses real reciprocals of odd primes ≥ 3. The separate size residue imposes no quotient on the natural product, whose strict bound is unchanged."
+    },
+    {
+      "declaration": "GiugaChallenge.normal_odd_prime_prod_gt_10_pow_40732",
+      "kind": "division_operator",
+      "justification": "Every denominator belongs to the normal set and is an odd prime cast into ℝ. Thus the sum exceeding 1 uses field division while the product comparison remains in ℕ."
+    },
+    {
+      "declaration": "GiugaChallenge.routeALiftK",
+      "kind": "modulo_operator",
+      "justification": "Writing r = (s+K) mod 4, the offset (6−r) mod 4 is the unique integer in [0,3] congruent to 2−r. Every nonnegative admissible increment differs from it by a nonnegative multiple of 4, proving minimality."
+    },
+    {
+      "declaration": "GiugaChallenge.routeALiftK",
+      "kind": "nat_truncating_sub",
+      "justification": "The inner remainder satisfies 0 ≤ r ≤ 3. Consequently 6−r lies between 3 and 6 and natural subtraction agrees with integer subtraction before the outer remainder."
+    },
+    {
+      "declaration": "GiugaChallenge.thm_normal_min_unconditional",
+      "kind": "division_operator",
+      "justification": "All reciprocal sums are real sums over positive primes. For N = ∏W the separate quotient N / 5 is in ℕ, hence exactly floor(N/5) as the ledger requests. Interpreting it as a prime cofactor would require 5 to divide N."
+    },
+    {
+      "declaration": "GiugaChallenge.thm_normal_min_unconditional",
+      "kind": "modulo_operator",
+      "justification": "Writing N = 5a+b with 0 ≤ b < 5, the test a % 5 = 2 means a = 5t+2, equivalently N mod 25 lies in 10 through 14. The remainder test alone does not force b = 0."
+    },
+    {
+      "declaration": "GiugaChallenge.unconditional_normal_set_575",
+      "kind": "division_operator",
+      "justification": "Normality forces each p in the sum to be a prime at least 3. Real division therefore measures the ordinary reciprocal mass in the premise of the 575 bound."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "GiugaChallenge.IsNormalOddPrimeSet",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation, Normal odd prime sets",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "If q ≥ r then 0 < r−1 < q, so the order restriction loses no forbidden pair. The empty set qualifies. The tests accept {3,5} and exclude {3,7} and {2}."
+    },
+    {
+      "decl": "GiugaChallenge.IsGiugaCounterexample",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation, Giuga counterexamples",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Ico 1 n includes exactly 1 through n−1. The two guards select composites. Neither squarefreeness nor a value constraint is added. Sanity unfolds the predicate and excludes prime 7 and composite 4 for separate reasons."
+    },
+    {
+      "decl": "GiugaChallenge.edgeDualUB",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation, Edge-dual upper bound",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "All edges contribute once globally. Incidence uses disjunction, so a loop contributes once per incident vertex. Each residual is clamped separately. Nonnegativity of η on E is a theorem hypothesis. Sanity checks 3/2 and a negative weight."
+    },
+    {
+      "decl": "GiugaChallenge.IsIndependent",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation, Independent sets",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "A loop excludes its vertex. Reversing an edge preserves this test. With edge (3,7), Sanity accepts {3,5} and rejects {3,7}."
+    },
+    {
+      "decl": "GiugaChallenge.IsConflictEdge",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation, Conflict edges",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The predicate covers arbitrary naturals despite the prime example in the comment. It accepts (3,7), excludes (3,5) and excludes (7,3) by order. Even (0,1) qualifies under natural divisibility."
+    },
+    {
+      "decl": "GiugaChallenge.need",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation, Need and Reciprocal sum",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The difference is signed. It equals 1/2 on {2} and −1/2 on {1,2}. No normality, positivity or truncation is imposed."
+    },
+    {
+      "decl": "GiugaChallenge.IsTailPrime",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation, Tail primes",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The threshold is inclusive and compatibility is one-sided. For prefix {3} and threshold 5, 11 passes and 7 fails. Even with the empty prefix, 3 fails that threshold. The prefix itself can be arbitrary."
+    },
+    {
+      "decl": "GiugaChallenge.routeALiftK",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation, The modulo-4 lift",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The offset is 2, 1, 0, 3 for input residues 0, 1, 2, 3. The tests include lifting (3,1) to 3 and excluding an extra period at (1,1)."
+    },
+    {
+      "decl": "GiugaChallenge.IsSevenRuleLocalSet",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Notation, The seven-rule local class",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "All seven clauses occur. This is precisely the ledger’s local class. It models constraints at value one without asserting the power-sum congruence. Sanity projects an 8,138-element example from the main theorem and excludes ∅ and {3,5}."
+    }
+  ],
+  "shipped_source_files": 18
+}

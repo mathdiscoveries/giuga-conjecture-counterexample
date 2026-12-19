@@ -5,7 +5,11 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Giuga
+public import Giuga.Defs
+public import Giuga.LemmaW
+public import Giuga.CeilingAndRules
+public import Giuga.UnconditionalAndDigits
+public import Giuga.Witness8135
 public import Giuga.MaxLeanSoundness
 public import Giuga.MaxLeanCertL1
 public import Giuga.MaxLeanCertL2
@@ -20,23 +24,29 @@ import Mathlib.Tactic
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Authors: Tyler B. Hughes
 
-# 100% Unconditional Pure-Kernel Proof of All Proved Claims in Giuga (`Giuga.MaxLean`)
+# Unconditional Pure-Kernel Five-Leaf Proofs (`Giuga.MaxLean`)
 
 Discharges ALL remaining external certificate hypotheses (`hN1`, `hTailK`, `hCert`)
 completely inside the pure Lean 4 kernel (`0 sorry`, `0 native_decide`, standard 3 axioms
-`propext`, `Classical.choice`, `Quot.sound` ONLY), proving all **`7/7` main results
-(100% of all proved claims)**:
+`propext`, `Classical.choice`, `Quot.sound` ONLY). In `Solution.lean`, this module supplies the
+proofs for 8 of the 28 compared declarations in `Challenge.lean`, `formalization.yaml`, and
+`Giuga/fidelity.json` — specifically the 3 headline comparisons (`giuga_8138_primes`,
+`giuga_gt_10_pow_40747`, `thm_normal_min_unconditional`) and 5 supporting comparisons
+(`normal_odd_prime_card_ge_8135`, `normal_odd_prime_prod_gt_10_pow_40732`,
+`normal_odd_prime_mod4_prod_gt_10_pow_40747`, `giuga_gt_10_pow_36083_unconditional`,
+`normal_odd_prime_min_eq_8135_unconditional`); the other 20 supporting comparisons are discharged
+directly by the base `Giuga` library modules (which do not import `Giuga.MaxLean`):
 
 1. **Unconditional Normal-Set Cardinality Floor (`normal_odd_prime_card_ge_8135`)**:
    `∀ P, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, 1 / p → 8135 ≤ P.card` (discharges `hN1`!).
-2. **Unconditional Theorem 1 (`giuga_8138_primes`)**:
+2. **Unconditional Theorem 2 (`giuga_8138_primes`)**:
    Every Giuga counterexample has at least `8,138` distinct prime divisors (`thm:main-count`).
-3. **Unconditional Theorem 2 (`giuga_gt_10_pow_40747`)**:
+3. **Unconditional Theorem 3 (`giuga_gt_10_pow_40747`)**:
    Every Giuga counterexample satisfies `10 ^ 40747 < n` (`≥ 40,748` decimal digits, `thm:main-digits`).
-4. **Unconditional Theorem 3 (`thm_normal_min_unconditional`)**:
+4. **Unconditional Theorem 4 (`thm_normal_min_unconditional`)**:
    Exact normal-set minima `8,135` prime divisors and `40,733` decimal digits (attained by
    `greedySet8135`), and exact seven-rule value-one local class minimum `8,138` prime divisors
-   with digit minimum pinned to `{40,748, 40,749, 40,750}` (attained at `40,750` by
+   with minimum digit count in `[40,748, 40,750]` (upper bound `40,750` digits attained by
    `smallerCeilingWitness8138` = `W_321169`, `thm:normal-min`).
 5. **Unconditional Instantiations of Existing Conditional Theorems**:
    `lemma_C_91476_unconditional`, `giuga_gt_10_pow_36083_unconditional`,
